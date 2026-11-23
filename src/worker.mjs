@@ -4,8 +4,8 @@ import {computeSitemapPromptMtimes as computeSitemapFromStore,recordCompletedRun
 import {SITEMAP_PROMPT_MTIME_KEY,STATS_CACHE_TTL_MS,loadOrRefreshStatsCache,useStatsCache,writeStatsCache} from './stats-cache.mjs';
 import {lastModified} from './content-updates.mjs';
 import {archivePage,todayHub,archiveIndex,validDate} from './answer-archives.mjs';
-import {promptPages,renderPromptPage,hydrateHomepage,breadcrumbs} from './prompt-pages.mjs';
-import {sitemapPaths} from './site-content.mjs';
+import {promptPages,indexablePromptPages,renderPromptPage,hydrateHomepage,breadcrumbs} from './prompt-pages.mjs';
+import {sitemapPaths,siteNavigation,siteFooter} from './site-content.mjs';
 import { SITE } from './config.mjs';
 import { documents } from './docs.mjs';
 import { homePage } from './html.mjs';
@@ -295,7 +295,8 @@ export default {
       if (url.pathname === '/robots.txt') return headers(new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://krillion-unlimited.app/sitemap.xml\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}}));
       if(url.pathname==='/sitemap.xml'){
         const modified=await sitemapPromptMtimes(env);
-        const xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+allPaths.map(p=>`<url><loc>${SITE.origin}${p}</loc><lastmod>${lastModified(p,etDate(),promptPages,modified)}</lastmod></url>`).join('')+'</urlset>';
+        const sitemapUrlPaths=[...sitemapPaths,...indexablePromptPages.map(p=>p.path),...dates.map(d=>`/answers/${d}/`)];
+        const xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemapUrlPaths.map(p=>`<url><loc>${SITE.origin}${p}</loc><lastmod>${lastModified(p,etDate(),promptPages,modified)}</lastmod></url>`).join('')+'</urlset>';
         return headers(new Response(request.method==='HEAD'?null:xml,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'no-store'}}));
       }
       if (url.pathname === '/BingSiteAuth.xml' && env.BING_VERIFY) return headers(new Response(`<?xml version="1.0"?><users><user>${env.BING_VERIFY.replace(/[^a-zA-Z0-9]/g,'')}</user></users>`,{headers:{'Content-Type':'application/xml'}}));
@@ -309,6 +310,10 @@ export default {
         return headers(new Response(request.method==='HEAD'?null:object.body,{headers:h}));
       }
       const asset = await env.ASSETS.fetch(request);
+      if (asset.status === 404 && !/\.[a-z0-9]{1,6}$/i.test(url.pathname)) {
+        const html404 = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found — Krillion Unlimited</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/game.css"><link rel="stylesheet" href="/content.css"></head><body>${siteNavigation}<main class="content-page"><h1>Page not found</h1><div class="article-body"><p>That dive coordinate does not exist on Krillion Unlimited. Use one of the links below to get back to the game or browse our guides.</p><ul><li><a href="/">Play Krillion Unlimited (Home)</a></li><li><a href="/krillion-endless/">Krillion Endless Mode</a></li><li><a href="/categories/">Browse Categories</a></li><li><a href="/blog/">Read the Strategy Blog</a></li><li><a href="/answers/today/">Today’s Daily Answers</a></li></ul></div></main>${siteFooter}</body></html>`;
+        return headers(new Response(request.method === 'HEAD' ? null : html404, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }));
+      }
       return headers(asset, asset.ok ? { 'Cache-Control': url.pathname.endsWith('.woff2') ? 'public, max-age=31536000, immutable' : 'public, max-age=300' } : {});
     } catch (e) { console.error('Request failed:',e.message); return headers(fail('The signal is temporarily lost. Please retry.',503)); }
   },

@@ -244,9 +244,12 @@ test('sitemap covers dedicated canonical landing pages and redirects slash varia
  const app=service();
  const response=await worker.fetch(new Request('https://krillion-unlimited.app/sitemap.xml'),app.env,{});
  const xml=await response.text();
- assert.equal(sitemapPaths.length,21);
+ assert.equal(sitemapPaths.length,28);
  assert.ok(sitemapPaths.includes('/answer-matching-guide/'));
- assert.equal(new Set(sitemapPaths).size,21);
+ assert.ok(sitemapPaths.includes('/krillion-endless/'));
+ assert.ok(sitemapPaths.includes('/blog/'));
+ assert.ok(sitemapPaths.includes('/blog/rare-answer-trivia-strategy/'));
+ assert.equal(new Set(sitemapPaths).size,28);
  for(const path of sitemapPaths)assert.ok(xml.includes(`<loc>https://krillion-unlimited.app${path}</loc>`));
  const redirect=await worker.fetch(new Request('https://krillion-unlimited.app/how-to-play'),app.env,{});
  assert.equal(redirect.status,301);
@@ -283,10 +286,52 @@ test('homepage SSR contains actual seven daily prompts, categories, all tiers an
  const schema=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
  assert.ok(schema.some(s=>s['@type']==='VideoGame'&&s.url==='https://krillion-unlimited.app/'));
  assert.ok(schema.some(s=>s['@type']==='BreadcrumbList'));
- const faq=schema.find(s=>s['@type']==='FAQPage');assert.equal(faq.mainEntity.length,4);
+ const faq=schema.find(s=>s['@type']==='FAQPage');assert.equal(faq.mainEntity.length,6);
  for(const q of faq.mainEntity){assert.ok(html.includes(q.name));assert.ok(html.includes(q.acceptedAnswer.text));}
- assert.equal((html.match(/<details open class="home-faq">/g)||[]).length,4);
+ assert.equal((html.match(/<details open class="home-faq">/g)||[]).length,6);
  app.env.DB.close();
+});
+
+test('sitemap converges to featured deep prompt guides while thin prompt pages remain accessible with noindex',async()=>{
+ const app=service();
+ try{
+  const {promptPages,indexablePromptPages,promptContent}=await import('../src/prompt-pages.mjs');
+  const {categoryContent,categories}=await import('../src/site-content.mjs');
+  assert.ok(indexablePromptPages.length>=30&&indexablePromptPages.length<=45);
+  for(const rescued of ['sports-expanded-04','sports-expanded-06','sports-expanded-12']){
+   const found=indexablePromptPages.find(p=>p.prompt.id===rescued);
+   assert.ok(found,rescued+' must be indexable in sitemap');
+   assert.equal(found.modified,'2026-11-23');
+  }
+  assert.equal(indexablePromptPages.find(p=>p.prompt.id==='practice-17').modified,'2026-11-18');
+  assert.equal(indexablePromptPages.find(p=>p.prompt.id==='practice-2').modified,'2026-11-20');
+  const sitemapRes=await worker.fetch(new Request('https://krillion-unlimited.app/sitemap.xml'),app.env,{});
+  const xml=await sitemapRes.text();
+  for(const page of indexablePromptPages){
+   assert.ok(xml.includes(`<loc>https://krillion-unlimited.app${page.path}</loc>`),page.path+' missing from sitemap');
+   const words=promptContent(page.prompt).replace(/<[^>]+>/g,' ').trim().split(/\s+/).length;
+   assert.ok(words>=400,`${page.prompt.id} only has ${words} words`);
+  }
+  const thin=promptPages.find(p=>p.noindex);
+  assert.ok(thin,'expected thin prompt pages to be marked noindex');
+  assert.ok(!xml.includes(`<loc>https://krillion-unlimited.app${thin.path}</loc>`),thin.path+' should not be in sitemap');
+  const thinRes=await worker.fetch(new Request('https://krillion-unlimited.app'+thin.path),app.env,{});
+  assert.equal(thinRes.status,200);
+  const thinHtml=await thinRes.text();
+  assert.ok(thinHtml.includes('<meta name="robots" content="noindex, follow">'));
+  assert.ok(!thinHtml.includes('adsbygoogle.js'),'thin noindex page should not load adsbygoogle.js');
+  for(const c of categories){
+   const catWords=categoryContent(c.slug).replace(/<[^>]+>/g,' ').trim().split(/\s+/).length;
+   assert.ok(catWords>=450,`category ${c.slug} only has ${catWords} words`);
+  }
+  for(const page of promptPages)assert.ok(page.title.length<=60,`prompt title too long (${page.title.length}): ${page.title}`);
+  const notFound=await worker.fetch(new Request('https://krillion-unlimited.app/non-existent-test-page/'),app.env,{});
+  assert.equal(notFound.status,404);
+  const notFoundHtml=await notFound.text();
+  assert.ok(notFoundHtml.includes('Page not found'));
+  assert.ok(notFoundHtml.includes('noindex, nofollow'));
+  assert.ok(!notFoundHtml.includes('adsbygoogle.js'));
+ }finally{app.env.DB.close();}
 });
 
 test('prompt detail pages use bank scope and real completed-run aggregates',async()=>{

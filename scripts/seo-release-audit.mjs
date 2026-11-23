@@ -8,7 +8,7 @@ try{
  const page=await context.newPage();
  const response=await page.request.get(base+'/sitemap.xml');assert.equal(response.status(),200);
  const xml=await response.text();const entries=[...xml.matchAll(/<url>(.*?)<\/url>/g)].map(m=>({url:m[1].match(/<loc>(.*?)<\/loc>/)[1],lastmod:m[1].match(/<lastmod>(.*?)<\/lastmod>/)?.[1]}));
- assert.ok(entries.length>=122);assert.equal(new Set(entries.map(e=>e.url)).size,entries.length);
+ assert.ok(entries.length>=40);assert.equal(new Set(entries.map(e=>e.url)).size,entries.length);
  for(const e of entries)assert.ok(e.lastmod&&Number.isFinite(Date.parse(e.lastmod)),e.url+' lastmod');
  for(const slug of ['about','privacy']){
    const head=await page.request.head(base+'/'+slug+'/',{maxRedirects:0});assert.equal(head.status(),200);assert.ok(!head.headers().location);

@@ -1,15 +1,25 @@
 import {documentHead,siteNavigation,siteFooter,todayContent,escapeHTML as esc} from './site-content.mjs';
-import {breadcrumbs} from './prompt-pages.mjs';
+import {breadcrumbs,categoryFor,promptSlug} from './prompt-pages.mjs';
 
 export function validDate(date){return /^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date+'T00:00:00Z'))&&new Date(date+'T00:00:00Z').toISOString().slice(0,10)===date;}
 function page(meta,body,env){return `<!doctype html><html lang="en"><head>${documentHead(meta,env)}${breadcrumbs(meta.path==='/answers/'?[['Home','/'],['Answers','/answers/']]:[['Home','/'],['Answers','/answers/'],[meta.h1,meta.path]])}</head><body>${siteNavigation}<main class="content-page"><nav class="breadcrumbs"><a href="/">Home</a> / <a href="/answers/">Answers</a></nav><h1>${esc(meta.h1)}</h1><div class="article-body">${body}</div></main>${siteFooter}</body></html>`;}
+function editionOverview(puzzle){
+ const counts=new Map();
+ for(const p of puzzle.prompts){const cat=categoryFor(p);counts.set(cat,(counts.get(cat)||0)+1);}
+ const catSummary=[...counts].map(([name,n])=>`${n} ${name}`).join(', ');
+ const totalAnswers=puzzle.prompts.reduce((sum,p)=>sum+(p.answers?.length||0),0);
+ const sorted=[...puzzle.prompts].sort((a,b)=>(a.answers?.length||0)-(b.answers?.length||0));
+ const tightest=sorted[0],broadest=sorted[sorted.length-1];
+ const promptLinks=puzzle.prompts.map((p,i)=>`<li>Round ${i+1} (${esc(categoryFor(p))}): <a href="/prompts/${promptSlug(p)}/">${esc(p.text)}</a> — ${p.answers?.length||0} accepted entries</li>`).join('');
+ return `<section aria-labelledby="edition-summary"><h2 id="edition-summary">Edition #${esc(puzzle.dayNumber||'')} snapshot (${esc(puzzle.date)})</h2><p>This saved ${esc(puzzle.date)} Daily edition combines <strong>${esc(catSummary)}</strong> across seven rounds, with <strong>${totalAnswers} total accepted entries</strong> frozen in this date’s snapshot. The tightest question of the day is <em>“${esc(tightest?.text||'')}”</em> (${tightest?.answers?.length||0} accepted entries), while the broadest set is <em>“${esc(broadest?.text||'')}”</em> (${broadest?.answers?.length||0} accepted entries).</p><ul>${promptLinks}</ul></section>`;
+}
 export function archivePage(puzzle,dates,env={}){
  const path=`/answers/${puzzle.date}/`;
  const meta={path,h1:`Krillion Answers — ${puzzle.date}`,title:`Krillion Answers ${puzzle.date} — Our Daily Archive`,description:`Saved questions, accepted answers and scores for our independent Daily dive on ${puzzle.date}.`};
  const index=dates.indexOf(puzzle.date),previous=dates[index+1],next=index>0?dates[index-1]:null;
  const nav=`<nav aria-label="Daily answer dates">${previous?`<a href="/answers/${previous}/">← ${previous}</a> · `:''}<a href="/answers/today/">Today</a>${next?` · <a href="/answers/${next}/">${next} →</a>`:''}</nav>`;
  const body=todayContent(puzzle).replace('href="/?mode=daily&play=1#game">Play today’s Daily dive','href="/?mode=daily&play=1#game">Play the current Daily dive');
- return page(meta,nav+`<p>This saved edition is retained under its own date. Its answer list is not overwritten by tomorrow’s puzzle.</p>`+body+nav,env);
+ return page(meta,nav+editionOverview(puzzle)+body+nav,env);
 }
 export function todayFaqs(date){return [
  ['What are today’s Krillion answers?',`The answers for this site’s ${date} Daily dive are in the permanent dated archive linked above. Open that edition to see all seven accepted-answer lists and their prepared point values. This hub lists the questions first so you can choose whether to reveal spoilers.`],

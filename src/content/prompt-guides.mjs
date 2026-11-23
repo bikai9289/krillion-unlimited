@@ -6,10 +6,13 @@ export const PROMPT_GUIDES = {
     paragraphs: [
       'April, June, September and November have the same length in leap years and ordinary years. February is the month affected by the extra leap day, so no leap-year calculation is needed for this question.',
       'Use one full English month name from the list. Abbreviations such as Sep are not stored aliases. These four editorial tiers are prepared game settings, not evidence that one month is less widely known than another.',
+      'Under a 25-second timer, the most common mistake is rushing to submit a 31-day month because it includes a 30th date on the calendar. Reciting the knuckle trick or the traditional rhyme takes less than two seconds and narrows the entire year down to four safe names.',
+      'Once you know the four valid months, avoid adding extra words like "month of April" or "30 days in June". The matcher expects a single month name, and clean canonical spelling avoids unnecessary correction prompts.',
     ],
     examples: [
       ['January', 'It contains a January 30, but the complete month has 31 days.'],
       ['February', 'It has 28 days, or 29 in a leap year; neither length meets the condition.'],
+      ['Sep', 'An abbreviation rather than the full English month name stored in this bank.'],
       ['Summer', 'A season rather than a month; seasons also depend on hemisphere.'],
     ],
   },
@@ -19,10 +22,13 @@ export const PROMPT_GUIDES = {
     paragraphs: [
       'Every entry also accepts its full Lake name, such as Lake Michigan or Lake Erie. Ontario alone is accepted for this prompt even though the same word can name a Canadian province; the question supplies the lake context.',
       'Michigan and Huron are listed separately in this bank, despite their hydrological connection. Answer with one displayed lake name. A combined Michigan-Huron response is not a stored entry or alias.',
+      'The classic HOMES mnemonic (Huron, Ontario, Michigan, Erie, Superior) covers the entire accepted set. In editorial fallback mode, the five lakes span different point tiers, though observed scoring can shift those tiers once 100 distinct browser choices accumulate.',
+      'Watch out for large North American lakes outside the five-lake group. Great Bear Lake, Great Slave Lake and Great Salt Lake all carry the word "Great" in their names, yet none of them belongs to the Great Lakes system.',
     ],
     examples: [
       ['Lake Winnipeg', 'A real Canadian lake, but outside the five-lake Great Lakes group used here.'],
       ['Great Salt Lake', 'The word Great in its name does not make this Utah lake part of the group.'],
+      ['Michigan-Huron', 'Hydrologically connected, but this bank lists Michigan and Huron separately.'],
       ['St. Lawrence River', 'Connected to the Great Lakes system, but a river rather than one of the five lakes.'],
     ],
   },
@@ -32,9 +38,12 @@ export const PROMPT_GUIDES = {
     paragraphs: [
       'Metre also accepts the spelling meter. Other entries use the names displayed below; symbols such as kg and K are not stored aliases. Capitalization is normalized, so Kelvin and kelvin identify the same prepared entry.',
       'Mass uses kilogram as its base unit, not gram. Temperature uses kelvin here, not degrees Celsius. Newton, joule and volt are useful SI units, but they are derived units and do not belong to this seven-entry list.',
+      'When playing under time pressure, separate the seven base physical quantities (length, mass, time, electric current, thermodynamic temperature, amount of substance, luminous intensity) from their unit names. Typing the quantity instead of the unit is a frequent rejection cause.',
+      'Candela and mole are often overlooked in everyday life compared with metre and second, which is why they sit in higher editorial fallback tiers. Remember that full unit names are required—typing "mol", "cd" or "A" will not match.',
     ],
     examples: [
       ['Gram', 'A mass unit, but the SI base unit for mass in this question is kilogram.'],
+      ['Celsius', 'A common temperature scale, whereas the SI base unit is kelvin.'],
       ['Newton', 'A derived force unit rather than one of the seven base units.'],
       ['Length', 'A physical quantity; metre is the corresponding unit name.'],
     ],
@@ -45,9 +54,12 @@ export const PROMPT_GUIDES = {
     paragraphs: [
       'Each short name also has an explicit full-name alias in this bank: Pacific Ocean, Atlantic Ocean, Indian Ocean, Arctic Ocean and Southern Ocean. Choose one ocean rather than combining several names in one submission.',
       'Southern is an accepted answer here even if you learned a four-ocean model at school. This list tells you which naming convention this question uses; it is not a claim that every geography source uses the same grouping.',
+      'A common trap in timed rounds is typing a well-known sea or historical label such as Antarctic Ocean or Seven Seas. Stick to one of the five modern ocean names, either bare or followed by the word Ocean.',
+      'Because there are only five valid entries, editorial fallback scores spread cleanly across the tiers from Pacific up to Southern. If observed frequency takes over after 100 qualifying choices, rare choices can shift between new runs.',
     ],
     examples: [
       ['Mediterranean Sea', 'A named sea, rather than one of the five ocean entries.'],
+      ['Antarctic Ocean', 'Older usage for the Southern Ocean, but not a stored alias in this bank.'],
       ['Gulf of Mexico', 'A gulf name does not match this ocean list.'],
       ['Lake Superior', 'A lake belongs to a different geographic category.'],
     ],
@@ -58,10 +70,13 @@ export const PROMPT_GUIDES = {
     paragraphs: [
       'Plucking can use fingers or a pick. The question is not limited to guitars: the accepted set includes the harp and koto as well as instruments with a neck, such as the lute and sitar.',
       'The current entries have no additional stored aliases. Use the displayed instrument spelling; a regional instrument name or a particular model is not automatically mapped to one of these entries. A valid instrument missing from this list is a coverage limit, not proof that it cannot be plucked.',
+      'Separating string families by their primary sound-production method helps avoid rejections. Bowed strings (violin, cello) and struck strings (piano, hammered dulcimer) belong to different instrument categories even when players occasionally pluck them for effect.',
+      'For deeper dives in editorial mode, traditional plucked instruments from outside Western pop music—such as sitar, koto, balalaika and bouzouki—represent the higher-scoring prepared entries, so double-check their spelling before submitting.',
     ],
     examples: [
       ['Violin', 'A violin can be plucked using pizzicato, but Violin is not an entry in this prepared set.'],
       ['Piano', 'Its normal playing mechanism strikes strings with hammers; Piano is not in this list.'],
+      ['Harpsichord', 'A plucked keyboard instrument, but outside this ten-entry prepared bank.'],
       ['Pizzicato', 'This names a playing technique rather than an instrument.'],
     ],
   },
@@ -71,8 +86,11 @@ export const PROMPT_GUIDES = {
     paragraphs: [
       'Use the full piece name shown below. The bank does not store single-letter chess notation as aliases. A starting position contains several pawns and pairs of some pieces, but this guide lists types rather than counting the pieces on a board.',
       'Pawn is included in this question even though some chess discussions use “piece” in a narrower sense that excludes pawns. Here, the accepted set is explicit. Promotion changes which piece a pawn becomes; it does not add another standard type.',
+      'Informal nicknames like "castle" for rook or "horse" for knight are frequent causes of rejected answers in timed trivia. Always type the standard English chess name.',
+      'Similarly, do not prefix your answer with colour or side (such as "white bishop" or "kingside rook"). A single unprefixed piece name matches cleanly on the first try.',
     ],
     examples: [
+      ['Castle', 'An informal nickname for the rook; use Rook instead.'],
       ['Castling', 'A move involving the king and a rook, not a piece type.'],
       ['Checkmate', 'A game-ending position, not a piece.'],
       ['Chancellor', 'A piece used in some chess variants, outside this standard-chess list.'],
@@ -84,8 +102,11 @@ export const PROMPT_GUIDES = {
     paragraphs: [
       'The current list stores full names and no symbol aliases. Type Helium rather than He, or Neon rather than Ne. A separate question about chemical symbols may accept different input, so do not transfer its rules to this one.',
       'Oganesson is included because this bank follows group 18 membership. Its inclusion does not mean that every listed element has identical physical properties. Likewise, an everyday gas is not necessarily a noble-gas element.',
+      'Reading down column 18 of the periodic table gives all seven entries in atomic-number order: Helium (2), Neon (10), Argon (18), Krypton (36), Xenon (54), Radon (86) and Oganesson (118).',
+      'Watch out for spelling on the heavier elements. Radon ends in -on (distinct from the metal Radium), and Oganesson has a double s. If a typo prompt appears, check that it did not snap to the wrong element before confirming.',
     ],
     examples: [
+      ['He', 'A chemical symbol; this prompt requires the full element name Helium.'],
       ['Nitrogen', 'An element in group 15 rather than group 18.'],
       ['Oxygen', 'An element in group 16 rather than group 18.'],
       ['Air', 'A mixture, not the name of a group 18 element.'],
@@ -97,9 +118,12 @@ export const PROMPT_GUIDES = {
     paragraphs: [
       'Beam is stored as an alias for Balance beam, and Floor is stored as an alias for Floor exercise. Uneven bars and Vault use their displayed names. Use Uneven bars rather than the ambiguous word bars, which is not a stored alias here.',
       'Floor exercise and vault also appear in men’s artistic gymnastics. Their appearance there does not exclude them here. The distinction matters for other apparatus: parallel bars and still rings belong to the men’s programme rather than this four-event set.',
+      'Rhythmic gymnastics uses hand apparatus (ribbon, hoop, ball, clubs, rope) rather than fixed artistic apparatus. Mixing the two disciplines is one of the easiest ways to lose seconds on this prompt.',
+      'Typing the full event name is always safest when you are unsure whether a shorthand alias exists. Here, Uneven bars requires both words so it cannot be confused with parallel bars or horizontal bar.',
     ],
     examples: [
       ['Parallel bars', 'A men’s artistic gymnastics apparatus, not Uneven bars.'],
+      ['Bars', 'Too ambiguous between uneven, parallel and horizontal bars; not a stored alias.'],
       ['Still rings', 'Part of the men’s programme, outside this accepted set.'],
       ['Ribbon', 'Associated with rhythmic gymnastics rather than these artistic events.'],
     ],
@@ -110,11 +134,318 @@ export const PROMPT_GUIDES = {
     paragraphs: [
       'A transport stop is only one interpretation. Police, weather and tracking stations fit different uses of the word. Ghost station refers to a disused or otherwise unused railway station; it is not a request to name a fictional place.',
       'Railway station is an explicit alias for Train station. This is a small prepared set, not a complete dictionary of station types. A real type such as radio station or fire station can fit the broad wording while still being absent from the current game list.',
+      'Because this is a curated starter prompt with five prepared entries, treat a rejected real-world phrase as a signal to pivot to another station type rather than retyping the same phrase with different punctuation.',
+      'In editorial fallback mode, everyday transport terms sit at the surface while technical and niche station types (tracking station, ghost station) sit deeper in the scoring table.',
     ],
     examples: [
       ['Radio station', 'A valid station type in ordinary usage, but not currently listed in this bank.'],
       ['Fire station', 'Also a real station type; its absence is a bank limitation.'],
+      ['Space station', 'A well-known compound term, but outside this five-entry starter set.'],
       ['Grand Central Terminal', 'A particular place name rather than a station type; use Train station for the listed transport answer.'],
+    ],
+  },
+  'games-expanded-09': {
+    scope: 'Name one of the four railroads on the classic US Monopoly board: Reading Railroad, Pennsylvania Railroad, B and O Railroad, or Short Line. The question asks for a railroad space, not a utility or a colour-group street.',
+    heading: 'Classic US Monopoly railroads and accepted aliases',
+    paragraphs: [
+      'Every classic US Monopoly board places one railroad in the middle of each of its four sides. Moving clockwise from GO, they are Reading Railroad, Pennsylvania Railroad, B. & O. Railroad and Short Line. In our bank, B and O Railroad also accepts the alias "B&O", Reading Railroad accepts "reading", and Pennsylvania Railroad accepts "pennsylvania".',
+      'Notice the edition restriction: the prompt specifies the classic US board. The classic UK Monopoly board uses four London stations instead—King’s Cross, Marylebone, Fenchurch Street and Liverpool Street. Those are genuine Monopoly spaces, but they do not answer a prompt about the US board.',
+      'Short Line has no "Railroad" word in its canonical entry and no extra shorthand alias stored, so type "Short Line" cleanly. For B and O Railroad, both "B and O Railroad" and "B&O" match because punctuation and ampersands are normalized against the stored alias.',
+      'In editorial fallback mode, Reading Railroad sits in Plankton (10 pts), Pennsylvania Railroad in Schooler (30 pts), B and O Railroad in Rare (60 pts), and Short Line in One in a Krillion (100 pts). Once 100 distinct browser choices are recorded, new runs can switch to observed-frequency tiers.',
+    ],
+    examples: [
+      ['King’s Cross Station', 'A railroad space on the classic UK Monopoly board, not the US board.'],
+      ['Electric Company', 'A classic US Monopoly utility space rather than a railroad.'],
+      ['Boardwalk', 'A dark-blue street property, not one of the four railroads.'],
+      ['Grand Central', 'A famous real-world US station, but not a space on the classic Monopoly board.'],
+    ],
+  },
+  'practice-20': {
+    scope: 'Name one of the 24 letters of the Greek alphabet, spelled as its standard English name from Alpha to Omega. Submit the written name rather than a single Greek Unicode glyph.',
+    heading: 'Navigating all 24 Greek letters under a timer',
+    paragraphs: [
+      'The Greek alphabet contains 24 letters in fixed order: Alpha, Beta, Gamma, Delta, Epsilon, Zeta, Eta, Theta, Iota, Kappa, Lambda, Mu, Nu, Xi, Omicron, Pi, Rho, Sigma, Tau, Upsilon, Phi, Chi, Psi and Omega. Every one of those 24 English names is an accepted entry in this bank.',
+      'Spelling is the main trap on mid- and late-alphabet letters. Lambda includes the silent b (not "Lamba"), Upsilon starts with U, and Omicron has one m. Short two-letter names like Xi, Mu, Nu and Pi are quick to type, though remember that capitalization does not affect matching.',
+      'Do not paste a Greek symbol such as π, Ω or Σ. This bank matches Latin-script English letter names, and none of the 24 entries stores Unicode symbols or mathematical meanings as aliases.',
+      'In editorial fallback mode, the first few letters (Alpha, Beta, Gamma) sit in Plankton (10 pts) while the final trio (Chi, Psi, Omega) sit in One in a Krillion (100 pts), with the middle letters distributed across Too Clever, Schooler, Rare and Deep Cut. Observed scoring replaces these defaults once 100 qualifying choices accumulate.',
+    ],
+    examples: [
+      ['Ω', 'A Greek Unicode symbol; type the English name Omega instead.'],
+      ['Lamba', 'A common misspelling of Lambda—include the letter b.'],
+      ['Aleph', 'The first letter of the Hebrew alphabet, not the Greek alphabet.'],
+      ['Digamma', 'An archaic Greek letter outside the standard 24-letter classical alphabet.'],
+    ],
+  },
+  'language-expanded-02': {
+    scope: 'Name one of the seven English coordinating conjunctions remembered by the FANBOYS mnemonic: For, And, Nor, But, Or, Yet or So. Other conjunction types do not belong to this seven-word set.',
+    heading: 'Why FANBOYS excludes subordinating conjunctions',
+    paragraphs: [
+      'FANBOYS is an acronym for the seven coordinating conjunctions that join words, phrases or independent clauses of equal grammatical rank: For, And, Nor, But, Or, Yet and So. Every entry is a single short English word with no additional aliases needed.',
+      'The most frequent rejection on this prompt comes from submitting a subordinating conjunction such as "because", "although", "while" or "if", or a conjunctive adverb such as "however" or "therefore". All of those link ideas in English sentences, yet none of them is part of the FANBOYS set.',
+      'Even "then" is a classic trap: people often use it after a comma in casual writing, but it is an adverb rather than a coordinating conjunction. Walking through the seven letters F-A-N-B-O-Y-S takes two seconds and guarantees a valid entry.',
+      'In editorial fallback scoring, the seven words span every tier from For (10 pts) and And (15 pts) through Nor (30 pts), But and Or (60 pts), Yet (85 pts) and So (100 pts). Submit one word only—never the acronym "FANBOYS" itself.',
+    ],
+    examples: [
+      ['Because', 'A subordinating conjunction rather than one of the seven FANBOYS words.'],
+      ['However', 'A conjunctive adverb, not a coordinating conjunction.'],
+      ['Then', 'An adverb often confused with a conjunction; outside the FANBOYS set.'],
+      ['FANBOYS', 'The mnemonic acronym itself rather than one of the seven conjunctions.'],
+    ],
+  },
+  'sports-expanded-09': {
+    scope: 'Name one of the three weapons contested in modern Olympic fencing: Foil, Epee or Sabre. Both British and American spellings of Sabre (sabre / saber) are accepted.',
+    heading: 'Three Olympic blades and why historical swords miss',
+    paragraphs: [
+      'Modern Olympic fencing has exactly three weapon disciplines: Foil, Epee (épée) and Sabre (saber). Each weapon has distinct target areas, blade geometry and right-of-way rules, and all three are contested in both individual and team Olympic events.',
+      'Accent normalization means both "épée" and "epee" match the Epee entry cleanly, and "saber" is explicitly stored as an alias for Sabre. Foil has no alternate spelling. Enter only the weapon name—avoid adding words like "fencing" or "blade".',
+      'Historical or theatrical sword names such as rapier, broadsword, katana, cutlass or claymore are common wrong turns under time pressure. While the modern epee evolved from the dueling sword and rapier, only the three Olympic competition weapons qualify here.',
+      'Because the accepted set has only three entries, editorial fallback scoring assigns Foil to Plankton (10 pts), Epee to Rare (60 pts) and Sabre to One in a Krillion (100 pts). Once 100 distinct browser choices qualify, new dives can use observed-frequency tiers.',
+    ],
+    examples: [
+      ['Rapier', 'A historical thrusting sword, not one of the three modern Olympic fencing weapons.'],
+      ['Sword', 'Too broad; specify Foil, Epee or Sabre.'],
+      ['Kendo', 'A Japanese martial art using bamboo shinai, not an Olympic fencing weapon.'],
+      ['Lunge', 'A fencing footwork action rather than a weapon name.'],
+    ],
+  },
+  'practice-1': {
+    scope: 'Name one of the eight recognized planets in our solar system: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus or Neptune. Dwarf planets, moons and stars are outside this set.',
+    heading: 'The eight-planet IAU model and common exclusions',
+    paragraphs: [
+      'Following the 2006 International Astronomical Union definition, our solar system has eight planets: four inner terrestrial planets (Mercury, Venus, Earth, Mars) and four outer giant planets (Jupiter, Saturn, Uranus, Neptune). Type one full planet name with no extra words.',
+      'Pluto is the single most common rejected submission on this prompt. Although many players learned a nine-planet list in school, Pluto is classified as a dwarf planet alongside Ceres, Eris, Haumea and Makemake, so it is not included in this eight-entry set.',
+      'Also watch out for the Sun (a star), the Moon (Earth’s natural satellite), and named moons like Titan or Europa. None of those is a planet, even though they are major solar-system bodies.',
+      'In editorial fallback mode, Earth sits in Plankton (10 pts), Mars and Jupiter in Too Clever (15 pts), Venus in Schooler (30 pts), Neptune in Rare (60 pts), Uranus and Mercury in Deep Cut (85 pts), and Saturn in One in a Krillion (100 pts). As with every prompt, saved runs freeze their scoring snapshot.',
+    ],
+    examples: [
+      ['Pluto', 'Classified as a dwarf planet since 2006 and excluded from this eight-planet list.'],
+      ['Moon', 'A natural satellite of Earth, not a planet.'],
+      ['Sun', 'The star at the center of our solar system, not a planet.'],
+      ['Titan', 'Saturn’s largest moon rather than a planet.'],
+    ],
+  },
+  'practice-15': {
+    scope: 'Name one of the seven continents in the standard seven-continent model: Africa, Antarctica, Asia, Australia, Europe, North America or South America.',
+    heading: 'Why Australia (not Oceania) is the stored seventh name',
+    paragraphs: [
+      'Different school systems teach five-, six- or seven-continent models, which is why the prompt explicitly specifies the seven-continent model. That condition locks the accepted set to Europe, Asia, Africa, North America, South America, Australia and Antarctica.',
+      'Pay special attention to the seventh continent’s label: this bank stores "Australia" with no alias for "Oceania" or "Australasia". Oceania is a wider geographic region that includes Polynesia, Melanesia and Micronesia, whereas the seven-continent prompt uses Australia.',
+      'Similarly, combined labels from six-continent models—such as "Eurasia" or "America"—will not match here. For the Western Hemisphere, always include the qualifier "North" or "South" before "America".',
+      'In editorial fallback tiers, Europe is set to 10 pts, Asia to 15 pts, Africa to 30 pts, North America and South America to 60 pts, Australia to 85 pts, and Antarctica to 100 pts. Check the review after a dive to see whether your run used editorial or observed tiers.',
+    ],
+    examples: [
+      ['Oceania', 'A broader geographic region; this bank uses Australia for the seven-continent model.'],
+      ['Eurasia', 'A combined landmass from six-continent models, not an entry here.'],
+      ['America', 'Ambiguous in the seven-continent model; specify North America or South America.'],
+      ['Greenland', 'The world’s largest island, part of North America rather than a continent.'],
+    ],
+  },
+  'practice-21': {
+    scope: 'Name one of the five distinct note letters used in standard six-string guitar tuning (E-A-D-G-B-E): E, A, D, G or B. Submit a single note letter without octave numbers or sharps.',
+    heading: 'Six strings, five distinct note letters',
+    paragraphs: [
+      'A standard six-string guitar is tuned from lowest pitch to highest pitch as E2, A2, D3, G3, B3, E4. Because both the thickest and thinnest strings are tuned to E, the six strings produce only five distinct note letters: E, A, D, G and B.',
+      'Read the format instruction carefully: "using its note letter". That means a single letter—E, A, D, G or B—is the exact expected input. Adding "string", "low", "high" or an octave number like "E2" will fail to match because no multi-character aliases are stored.',
+      'Players who think of the seven-letter musical alphabet (A through G) sometimes guess C or F under time pressure. Neither C nor F is an open string in standard tuning, even though both are common chords and notes on the fretboard.',
+      'In editorial fallback scoring, the five letters step cleanly across the tiers: E (10 pts), A (15 pts), D (60 pts), G (85 pts) and B (100 pts). Because each answer is a single character, double-check that you have not accidentally typed a neighbouring key before pressing Enter.',
+    ],
+    examples: [
+      ['C', 'A musical note and common guitar chord, but not an open string in standard tuning.'],
+      ['F', 'Not one of the open strings in standard E-A-D-G-B-E tuning.'],
+      ['Low E', 'Includes an extra word; enter only the single letter E.'],
+      ['E2', 'Includes an octave number; this prompt asks for the note letter alone.'],
+    ],
+  },
+  p4: {
+    scope: 'Name one of the 14 chemical elements whose periodic-table symbol is a single letter: Hydrogen (H), Boron (B), Carbon (C), Nitrogen (N), Oxygen (O), Fluorine (F), Phosphorus (P), Sulfur (S), Potassium (K), Vanadium (V), Yttrium (Y), Iodine (I), Tungsten (W) or Uranium (U).',
+    heading: 'Full names and one-letter symbols are both accepted',
+    paragraphs: [
+      'Unlike prompts that restrict you to full element names only, every one of the 14 entries in this question stores its one-letter chemical symbol as an explicit alias (for example, typing "W" matches Tungsten, "K" matches Potassium, and "Y" matches Yttrium). Sulfur also accepts the British spelling "sulphur".',
+      'There are exactly 14 single-letter elements on the modern periodic table. A classic trap is guessing a famous element whose name starts with a single common letter—such as Helium (He), Sodium (Na), Iron (Fe), Gold (Au) or Neon (Ne)—all of which have two-letter symbols.',
+      'Several of the highest-scoring editorial entries come from Latin or German root names whose one-letter symbol does not match the English initial: Potassium uses K (kalium) and Tungsten uses W (wolfram). Knowing those two gives you instant, memorable rare-answer candidates.',
+      'In editorial fallback scoring, Hydrogen, Carbon and Oxygen sit in Plankton (10 pts), while Vanadium, Iodine and Tungsten sit in Deep Cut (85 pts) and Yttrium sits in One in a Krillion (100 pts).',
+    ],
+    examples: [
+      ['Helium', 'Its symbol is He (two letters), not H.'],
+      ['Sodium', 'Its symbol is Na (two letters), not S.'],
+      ['Iron', 'Its symbol is Fe (two letters), not I.'],
+      ['J', 'The letter J does not appear anywhere on the periodic table.'],
+    ],
+  },
+  'games-expanded-03': {
+    scope: 'Name one of the nine standard five-card poker hand categories: High card, One pair, Two pair, Three of a kind, Straight, Flush, Full house, Four of a kind, or Straight flush (which also accepts Royal flush as an alias).',
+    heading: 'Standard five-card rankings and supported poker shorthand',
+    paragraphs: [
+      'Standard five-card poker ranks hands into nine distinct categories from weakest to strongest: High card, One pair, Two pair, Three of a kind, Straight, Flush, Full house, Four of a kind, and Straight flush. Every category is an accepted answer in this bank.',
+      'Several popular table terms are configured as explicit aliases: "pair" matches One pair, "trips" matches Three of a kind, "quads" matches Four of a kind, and "royal flush" matches Straight flush. Other informal slang—such as "boat" for Full house or "set" for Three of a kind—is not stored as an alias, so stick to the standard names.',
+      'Do not enter a specific starting hand or nickname like "pocket aces", "dead man’s hand" or "big slick". Those describe particular cards rather than a five-card hand category.',
+      'In editorial fallback mode, High card (10 pts), One pair and Two pair (15 pts) sit near the surface, while Full house and Four of a kind sit in Deep Cut (85 pts) and Straight flush / Royal flush sits in One in a Krillion (100 pts).',
+    ],
+    examples: [
+      ['Boat', 'Common poker slang for a Full house, but not a stored alias here.'],
+      ['Pocket aces', 'A two-card starting hand in Hold’em rather than a five-card hand category.'],
+      ['Five of a kind', 'Only possible with wild cards, outside standard five-card poker.'],
+      ['Blackjack', 'A different card game altogether, not a poker hand category.'],
+    ],
+  },
+  'games-expanded-04': {
+    scope: 'Name one of the five resource cards in the base game of Catan: Brick, Lumber, Wool, Grain or Ore. Everyday table nicknames (clay, wood, sheep, wheat) are also accepted as aliases.',
+    heading: 'Official Catan resource names versus table nicknames',
+    paragraphs: [
+      'In the base game of Catan (formerly Settlers of Catan), players collect five resources produced by terrain hexes: Brick (from hills), Lumber (from forests), Wool (from pastures), Grain (from fields) and Ore (from mountains).',
+      'Because almost every game table uses informal names, this bank explicitly stores the four classic nicknames as aliases: "clay" matches Brick, "wood" matches Lumber, "sheep" matches Wool, and "wheat" matches Grain. Ore has no separate alias—avoid typing "rock" or "stone".',
+      'Do not confuse a terrain hex or a building with a resource. "Desert", "forest", "pasture", "road", "settlement" and "gold" (which appears in Seafarers, not the base game) are outside this five-resource list.',
+      'In editorial fallback scoring, the five resources map neatly across five tiers: Brick (10 pts), Lumber (15 pts), Wool (60 pts), Grain (85 pts) and Ore (100 pts). Submitting an alias awards the same tier as its canonical entry.',
+    ],
+    examples: [
+      ['Stone', 'An informal substitute for Ore that is not stored as an alias; type Ore instead.'],
+      ['Gold', 'Appears in Catan expansions like Seafarers, not as a base-game resource card.'],
+      ['Desert', 'A terrain hex that produces no resource.'],
+      ['Road', 'Something you build with resources, not a resource itself.'],
+    ],
+  },
+  'geography-expanded-08': {
+    scope: 'Name one of the four US states that share a land border with Mexico: California, Arizona, New Mexico or Texas. Nearby southwestern states without an international border do not qualify.',
+    heading: 'Four border states from the Pacific to the Gulf',
+    paragraphs: [
+      'Moving west to east along the US–Mexico border gives all four accepted answers: California, Arizona, New Mexico and Texas. Every entry requires the full state name; two-letter postal abbreviations such as CA, AZ, NM and TX are not stored as aliases.',
+      'Because all four states sit in the American Southwest, players under a 25-second clock occasionally guess neighbouring states like Nevada, Utah, Colorado or Oklahoma. None of those touches the Mexican border—Arizona and New Mexico sit between them and Mexico.',
+      'Do not enter Mexican border states (such as Baja California, Sonora, Chihuahua or Nuevo León) or US border cities (such as San Diego or El Paso). Read the exact entity type: a US state.',
+      'In editorial fallback scoring, the four states span Plankton (California, 10 pts), Schooler (Arizona, 30 pts), Rare (New Mexico, 60 pts) and One in a Krillion (Texas, 100 pts). As always, observed frequencies can replace fallback tiers after 100 qualifying browser choices.',
+    ],
+    examples: [
+      ['Nevada', 'Borders California and Arizona, but does not touch Mexico.'],
+      ['TX', 'A postal abbreviation rather than the full state name Texas.'],
+      ['El Paso', 'A border city in Texas, not a US state.'],
+      ['Sonora', 'A Mexican state bordering the United States, not a US state.'],
+    ],
+  },
+  'sports-expanded-04': {
+    scope: 'Name one of the nine positions in the standard baseball defensive lineup: Pitcher, Catcher, First baseman, Second baseman, Third baseman, Shortstop, Left fielder, Center fielder or Right fielder. Offensive-only roles and scorebook numbers are excluded.',
+    heading: 'Nine defensive fielders and why designated hitter misses',
+    paragraphs: [
+      'A baseball team puts exactly nine defensive players on the field at once: the battery (Pitcher and Catcher), four infielders (First baseman, Second baseman, Third baseman and Shortstop) and three outfielders (Left fielder, Center fielder and Right fielder).',
+      'Our bank supports the natural position-area aliases used in everyday broadcast commentary: "first base", "second base", "third base", "left field", "center field", "centre fielder" and "right field" all match their canonical entries cleanly. However, scorebook numbers (1 through 9) and two-letter abbreviations (SS, CF, RF, 1B) are not stored aliases.',
+      'The single most common rejection on this prompt is submitting "Designated hitter" (DH) or "Pinch hitter". Both are genuine baseball lineup roles, but neither plays a defensive position on the field. Similarly, "Relief pitcher", "Closer" and "Umpire" are outside the nine standard defensive positions.',
+      'In editorial fallback scoring, Pitcher sits in Plankton (10 pts), Catcher and First baseman in Too Clever (15 pts), Second baseman in Schooler (30 pts), Third baseman and Shortstop in Rare (60 pts), Left fielder and Center fielder in Deep Cut (85 pts), and Right fielder in One in a Krillion (100 pts).',
+    ],
+    examples: [
+      ['Designated hitter', 'An offensive lineup role that does not take a defensive position on the field.'],
+      ['SS', 'A scorebook abbreviation rather than the full position name Shortstop.'],
+      ['Closer', 'A pitching specialization rather than one of the nine standard defensive positions.'],
+      ['Umpire', 'A match official, not a defensive player in the lineup.'],
+    ],
+  },
+  'sports-expanded-06': {
+    scope: 'Name one of the five standard ice hockey playing positions: Goaltender, Center, Left wing, Right wing or Defenseman. Common regional spellings and shorthand aliases (goalie, goalkeeper, centre, defenceman, defender) are accepted.',
+    heading: 'Six skaters on the ice, five distinct position names',
+    paragraphs: [
+      'At full strength, an ice hockey team places six players on the ice: one goaltender, two defensemen (left and right) and three forwards (center, left wing and right wing). Because left and right defensemen share the single position name Defenseman, the accepted set contains five distinct positions.',
+      'Both North American and Commonwealth spellings are built into the alias list: Center accepts "centre", Defenseman accepts "defenceman" and "defender", and Goaltender accepts "goalie" and "goalkeeper". Left wing and Right wing use their full two-word names—single-letter or two-letter abbreviations such as LW, RW, C, D or G are not stored aliases.',
+      'Watch out for broad groupings and informal player archetypes. Typing "Forward", "Skater", "Enforcer", "Power forward" or "Winger" without specifying left or right will miss this prompt because the bank expects a specific standard playing position.',
+      'In editorial fallback mode, Goaltender sits in Plankton (10 pts), Center in Too Clever (15 pts), Left wing in Rare (60 pts), Right wing in Deep Cut (85 pts) and Defenseman in One in a Krillion (100 pts). Observed frequency replaces fallback tiers once 100 distinct browser choices qualify.',
+    ],
+    examples: [
+      ['Forward', 'A broad offensive group (Center, Left wing, Right wing) rather than one specific position.'],
+      ['Winger', 'Too general; specify Left wing or Right wing.'],
+      ['LW', 'An abbreviation rather than the full name Left wing.'],
+      ['Enforcer', 'An informal player role, not an official playing position.'],
+    ],
+  },
+  'sports-expanded-12': {
+    scope: 'Name one of the four main playing position groups in association football (soccer): Goalkeeper, Defender, Midfielder or Forward. Common aliases (goalie, keeper, striker) are also accepted.',
+    heading: 'Why broad position groups beat tactical sub-roles here',
+    paragraphs: [
+      'Notice the word "main" in the prompt: this question covers the four primary lines of an association football team—Goalkeeper, Defender, Midfielder and Forward—rather than dozens of modern tactical sub-roles.',
+      'Three everyday aliases are explicitly configured: "goalie" and "keeper" match Goalkeeper, and "striker" matches Forward. Defender and Midfielder use their canonical names. Submitting a specialized tactical label such as "Center-back", "Full-back", "Wing-back", "Defensive midfielder", "Sweeper" or "False nine" is the most common reason for rejection on this prompt.',
+      'Also keep the sport qualifier in mind: "association football" means soccer, not American football or rugby. Submitting "Quarterback", "Linebacker", "Wide receiver" or "Tight end" will immediately miss.',
+      'Because there are four main entries, editorial fallback scoring assigns Goalkeeper to Plankton (10 pts), Defender to Schooler (30 pts), Midfielder to Rare (60 pts) and Forward (or Striker) to One in a Krillion (100 pts).',
+    ],
+    examples: [
+      ['Center-back', 'A specialized defensive sub-role; use the main position group Defender instead.'],
+      ['Winger', 'A wide tactical role rather than one of the four main position groups in this bank.'],
+      ['Quarterback', 'An American football position, not association football (soccer).'],
+      ['Sweeper', 'A historical tactical role outside the four main groups.'],
+    ],
+  },
+  'sports-expanded-05': {
+    scope: 'Name one of the five standard basketball playing positions: Point guard, Shooting guard, Small forward, Power forward or Center (also accepts the spelling "centre").',
+    heading: 'Five basketball positions and why shorthand misses',
+    paragraphs: [
+      'Standard five-on-five basketball divides the lineup into two guards (Point guard, Shooting guard), two forwards (Small forward, Power forward) and one Center. Every one of those five official position names is an accepted answer in this bank.',
+      'Center explicitly accepts the British/Commonwealth spelling "centre". None of the other four positions stores two-letter abbreviations (PG, SG, SF, PF, C) or position numbers (1 through 5) as aliases, so always type the full two-word name for guards and forwards.',
+      'Typing just "Guard" or "Forward" is too ambiguous because there are two distinct guard positions and two distinct forward positions. Likewise, modern hybrid terms like "Combo guard", "Point forward", "Stretch four" or "Sixth man" are tactical descriptions rather than standard positions.',
+      'In editorial fallback tiers, Point guard (10 pts) and Shooting guard (15 pts) sit near the surface, Small forward sits in Rare (60 pts), Power forward in Deep Cut (85 pts) and Center in One in a Krillion (100 pts).',
+    ],
+    examples: [
+      ['Guard', 'Ambiguous between Point guard and Shooting guard; enter the full two-word position.'],
+      ['PG', 'A box-score abbreviation rather than the full position name Point guard.'],
+      ['Sixth man', 'A bench-rotation role rather than one of the five standard positions.'],
+      ['Stretch four', 'A tactical play-style label; use Power forward instead.'],
+    ],
+  },
+  'sports-expanded-01': {
+    scope: 'Name one of the four tennis Grand Slam tournaments: Australian Open, French Open, Wimbledon or US Open. Official alternate names "Roland Garros" and "The Championships" are also accepted.',
+    heading: 'The four tennis majors and accepted tournament names',
+    paragraphs: [
+      'Professional tennis recognizes four annual Grand Slam (major) championships played in calendar order: the Australian Open (Melbourne, hard court), the French Open (Paris, clay), Wimbledon (London, grass) and the US Open (New York, hard court).',
+      'Two classic formal aliases are stored in this bank: "Roland Garros" matches French Open, and "The Championships" matches Wimbledon. Punctuation is normalized so both "US Open" and "U.S. Open" match cleanly. However, host cities or venues alone (such as "Melbourne", "Flushing Meadows" or "Paris") are not accepted.',
+      'Major non-Slam events—including the ATP Finals, WTA Finals, Davis Cup, Billie Jean King Cup, Indian Wells, Miami Open and Olympic tennis—are prestigious tournaments, yet none of them is one of the four Grand Slams.',
+      'In editorial fallback scoring, Australian Open is Plankton (10 pts), French Open is Schooler (30 pts), Wimbledon is Rare (60 pts) and US Open is One in a Krillion (100 pts).',
+    ],
+    examples: [
+      ['Davis Cup', 'An international team competition rather than one of the four Grand Slam tournaments.'],
+      ['Indian Wells', 'A Masters 1000 / WTA 1000 tournament, not a Grand Slam.'],
+      ['Melbourne', 'The host city of the Australian Open, not the tournament name.'],
+      ['ATP Finals', 'The season-ending tour championship, outside the four Grand Slams.'],
+    ],
+  },
+  'sports-expanded-10': {
+    scope: 'Name one of the five standard rugby union forward positions: Prop, Hooker, Lock, Flanker or Number eight. Accepted aliases include "second row" for Lock and "number 8" or "eight" for Number eight.',
+    heading: 'Rugby union forwards (1–8) versus backs (9–15)',
+    paragraphs: [
+      'In fifteen-a-side rugby union, the pack consists of eight forwards wearing jerseys 1 through 8, grouped into five standard position names: Prop (loosehead and tighthead, #1 and #3), Hooker (#2), Lock (#4 and #5, also known as second row), Flanker (#6 and #7) and Number eight (#8).',
+      'Read both qualifiers: "rugby union" and "forward". Backs—such as Scrum-half (#9), Fly-half (#10), Centre (#12–13), Wing (#11, #14) and Full-back (#15)—are essential rugby union positions, but they are not forwards and will be rejected here.',
+      'This bank stores "second row" as an alias for Lock, and both "number 8" and "eight" as aliases for Number eight. Bare jersey numerals like "1", "2" or "7" and sub-labels like "Openside" or "Loosehead" alone are not stored aliases, so enter the core position name.',
+      'In editorial fallback tiers, Prop (10 pts), Hooker (15 pts), Lock (60 pts), Flanker (85 pts) and Number eight (100 pts) step cleanly through the ocean depths.',
+    ],
+    examples: [
+      ['Scrum-half', 'A rugby union back position (#9), not a forward.'],
+      ['Fly-half', 'A back position (#10), outside the eight-man forward pack.'],
+      ['Full-back', 'A defensive back (#15), not a forward.'],
+      ['Quarterback', 'An American football position, not rugby union.'],
+    ],
+  },
+  p3: {
+    scope: 'Name a player who has won the NBA Most Valuable Player (league MVP) award from our curated starter set: Michael Jordan, LeBron James, Stephen Curry, Dirk Nowitzki, Dave Cowens or Bob Pettit.',
+    heading: 'NBA league MVP winners and starter-bank scope',
+    paragraphs: [
+      'The NBA Most Valuable Player award is the regular-season league MVP, distinct from the NBA Finals MVP or All-Star Game MVP. Always submit a player’s full name—while "jordan", "lebron" and "steph curry" are configured as aliases, other entries require the full first and last name.',
+      'Because this is a starter prompt with six curated winners spanning multiple NBA eras—from 1950s pioneer Bob Pettit and 1973 winner Dave Cowens to Dirk Nowitzki, Michael Jordan, LeBron James and Stephen Curry—some genuine historical NBA MVPs (such as Nikola Jokić, Kareem Abdul-Jabbar or Magic Johnson) are outside this six-entry starter list.',
+      'If a real NBA MVP is rejected during a live dive, treat it as a starter-bank coverage limit and pivot immediately to another iconic winner before the 25-second clock runs out.',
+      'In editorial fallback mode, Michael Jordan and LeBron James sit in Plankton (10 pts), Stephen Curry in Schooler (30 pts), Dirk Nowitzki in Rare (60 pts), Dave Cowens in Deep Cut (85 pts) and Bob Pettit in One in a Krillion (100 pts).',
+    ],
+    examples: [
+      ['Andre Iguodala', 'Won the 2015 NBA Finals MVP, not the regular-season league MVP award.'],
+      ['Chicago Bulls', 'An NBA team rather than an individual MVP winner.'],
+      ['Jerry West', 'Won the 1969 Finals MVP, never the regular-season NBA MVP.'],
+      ['Curry', 'Use the full name Stephen Curry (or alias Steph Curry) rather than a bare surname.'],
+    ],
+  },
+  'practice-10': {
+    scope: 'Name one of the four suits in a standard 52-card French-suited playing-card deck: Hearts, Spades, Diamonds or Clubs. Card ranks, jokers and non-French regional suits do not qualify.',
+    heading: 'Standard French playing-card suits and singular/plural care',
+    paragraphs: [
+      'A standard international 52-card deck uses the four French suits: Hearts (♥), Spades (♠), Diamonds (♦) and Clubs (♣). Enter the plural English suit name—Hearts, Spades, Diamonds or Clubs—rather than a Unicode card symbol.',
+      'The most common mistake under a 25-second timer is confusing a card rank (Ace, King, Queen, Jack) or a special card (Joker, Trump) with a suit. Every rank appears across all four suits; only the four suit names answer this question.',
+      'Regional traditional decks use different suit systems—such as German acorns/leaves/bells or Spanish/Italian cups/coins/swords/batons—which are excluded by the explicit "French-suited" qualifier in the prompt.',
+      'With four entries, editorial fallback scoring places Hearts in Plankton (10 pts), Spades in Schooler (30 pts), Diamonds in Rare (60 pts) and Clubs in One in a Krillion (100 pts).',
+    ],
+    examples: [
+      ['Ace', 'A card rank rather than one of the four suits.'],
+      ['Joker', 'An extra wild card outside the four suits.'],
+      ['Cups', 'A suit in Italian, Spanish and Tarot decks, not a French-suited deck.'],
+      ['♠', 'A suit symbol; type the English word Spades instead.'],
     ],
   },
 };

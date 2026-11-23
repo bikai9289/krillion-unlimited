@@ -1,6 +1,6 @@
 ---
 title: "privacy"
-date: "2026-11-07"
+date: "2026-11-22"
 ---
 
 ## Browser storage and the essential cookie
@@ -33,9 +33,13 @@ The server can count accepted choices from completed dives over 30 days, using a
 
 ## Advertising and cookies
 
-Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this website or other websites. Google advertising cookies enable Google and its partners to serve personalized ads. This describes possible advertising use; it does not mean advertising is currently enabled.
+This website includes the Google AdSense script on eligible content pages. Loading that script does not mean an advertisement will appear on every page. Google and other advertising vendors may process browser, device and interaction information when providing advertising services. Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this website or other websites. Google’s advertising cookies enable Google and its partners to serve personalized ads where applicable consent and policy requirements are met.
 
-You can turn off personalized Google advertising in [Google Ads Settings](https://adssettings.google.com/). You can also visit [aboutads.info](https://www.aboutads.info/choices/) to opt out of personalized advertising by participating third-party vendors. Browser cookie controls can restrict cookies; these advertising choices do not delete essential game cookies or server-held records.
+You can manage personalized Google advertising through [Google Ads Settings](https://adssettings.google.com/). Information about participating vendors’ advertising choices is available at [YourAdChoices](https://optout.aboutads.info/). These controls are separate from the essential game cookie and do not delete server-held game records. Browser settings can also restrict or remove cookies, which may affect saved game access.
+
+The game does not request access to your device’s precise geolocation. Our hosting and advertising providers may infer an approximate location from network information, such as an IP address.
+
+Please do not include your name, email address, phone number or other personal information in trivia answers or optional game feedback. The game uses prepared answers for matching and does not need those details to play. Questions about the handling of game records should use the contact channel published on our [Contact page](/contact/).
 
 
 [Back to the game](/) | [About](/about/) | [Terms](/terms/) | [Contact](/contact/) | [Disclaimer](/disclaimer/) | [Privacy](/privacy/)
