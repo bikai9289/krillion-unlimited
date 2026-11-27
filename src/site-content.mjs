@@ -61,7 +61,7 @@ export function todayContent(puzzle) {
 export function documentHead(page,env={}) {
   const verification=env.GSC_VERIFY?`<meta name="google-site-verification" content="${escapeHTML(env.GSC_VERIFY)}">`:'';
   const robots=page.noindex?'<meta name="robots" content="noindex, follow">':'';
-  const adsense=page.noindex?'':'<meta name="google-adsense-account" content="ca-pub-9075788664903083"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9075788664903083" crossorigin="anonymous"></script>';
+  const adsense=(page.noindex||page.skipAds)?'':'<meta name="google-adsense-account" content="ca-pub-9075788664903083"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9075788664903083" crossorigin="anonymous"></script>';
   return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(page.title)}</title><meta name="description" content="${escapeHTML(page.description)}">${robots}<link rel="canonical" href="${ORIGIN}${page.path}"><meta property="og:title" content="${escapeHTML(page.title)}"><meta property="og:description" content="${escapeHTML(page.description)}"><meta property="og:url" content="${ORIGIN}${page.path}"><meta property="og:image" content="${ORIGIN}/assets/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/game.css"><link rel="stylesheet" href="/content.css">${verification}${adsense}`;
 }
 export function dynamicTodayPage(puzzle,env={}) {

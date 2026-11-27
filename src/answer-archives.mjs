@@ -15,7 +15,7 @@ function editionOverview(puzzle){
 }
 export function archivePage(puzzle,dates,env={}){
  const path=`/answers/${puzzle.date}/`;
- const meta={path,h1:`Krillion Answers — ${puzzle.date}`,title:`Krillion Answers ${puzzle.date} — Our Daily Archive`,description:`Saved questions, accepted answers and scores for our independent Daily dive on ${puzzle.date}.`};
+ const meta={path,noindex:true,h1:`Krillion Answers — ${puzzle.date}`,title:`Krillion Answers ${puzzle.date} — Our Daily Archive`,description:`Saved questions, accepted answers and scores for our independent Daily dive on ${puzzle.date}.`};
  const index=dates.indexOf(puzzle.date),previous=dates[index+1],next=index>0?dates[index-1]:null;
  const nav=`<nav aria-label="Daily answer dates">${previous?`<a href="/answers/${previous}/">← ${previous}</a> · `:''}<a href="/answers/today/">Today</a>${next?` · <a href="/answers/${next}/">${next} →</a>`:''}</nav>`;
  const body=todayContent(puzzle).replace('href="/?mode=daily&play=1#game">Play today’s Daily dive','href="/?mode=daily&play=1#game">Play the current Daily dive');

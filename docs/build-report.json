@@ -51,6 +51,7 @@
     "/prompts/name-a-standard-chess-piece/",
     "/prompts/name-an-ocean/",
     "/prompts/name-one-of-the-five-great-lakes-of-north-america/",
+    "/prompts/name-a-us-state-that-borders-the-pacific-ocean/",
     "/prompts/name-one-of-the-four-suits-in-a-standard-french-suited-card-deck/",
     "/prompts/name-a-noble-gas-in-the-periodic-table/",
     "/prompts/name-an-si-base-unit/",
@@ -61,19 +62,24 @@
     "/prompts/name-a-plucked-string-instrument/",
     "/prompts/name-a-standard-five-card-poker-hand-category/",
     "/prompts/name-a-resource-in-the-base-game-of-catan/",
+    "/prompts/name-a-piece-a-pawn-can-promote-to-in-standard-chess/",
     "/prompts/name-a-railroad-on-the-classic-us-monopoly-board/",
     "/prompts/name-a-utility-on-the-classic-us-monopoly-board/",
     "/prompts/name-an-english-coordinating-conjunction-in-the-fanboys-mnemonic/",
+    "/prompts/name-one-of-the-six-official-languages-of-the-united-nations/",
+    "/prompts/name-one-of-the-ten-canadian-provinces/",
     "/prompts/name-a-us-state-that-borders-mexico/",
+    "/prompts/name-a-country-with-a-land-border-with-italy/",
     "/prompts/name-a-country-with-a-land-border-with-mongolia/",
     "/prompts/name-one-of-the-four-tennis-grand-slam-tournaments/",
     "/prompts/name-a-position-in-the-standard-baseball-defensive-lineup/",
     "/prompts/name-a-standard-basketball-playing-position/",
     "/prompts/name-a-standard-ice-hockey-playing-position/",
+    "/prompts/name-a-piece-of-apparatus-in-mens-artistic-gymnastics/",
     "/prompts/name-a-piece-of-apparatus-in-womens-artistic-gymnastics/",
     "/prompts/name-a-modern-olympic-fencing-weapon/",
     "/prompts/name-a-standard-rugby-union-forward-position/",
     "/prompts/name-a-main-association-football-playing-position/"
   ],
-  "indexablePages": 59
+  "indexablePages": 65
 }

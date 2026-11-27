@@ -19,7 +19,7 @@ export const PAGE_DATES = {
   '/contact/': '2026-11-09',
   '/disclaimer/': '2026-11-07',
   '/privacy/': '2026-11-22',
-  '/prompts/': '2026-11-23',
+  '/prompts/': '2026-11-27',
   '/categories/': '2026-11-02',
   '/blog/': '2026-11-23',
   '/blog/rare-answer-trivia-strategy/': '2026-11-23',

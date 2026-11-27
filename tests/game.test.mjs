@@ -292,34 +292,57 @@ test('homepage SSR contains actual seven daily prompts, categories, all tiers an
  app.env.DB.close();
 });
 
-test('sitemap converges to featured deep prompt guides while thin prompt pages remain accessible with noindex',async()=>{
+test('sitemap converges to featured deep prompt guides under 100 URLs, compresses boilerplate and excludes dated archives',async()=>{
  const app=service();
  try{
   const {promptPages,indexablePromptPages,promptContent}=await import('../src/prompt-pages.mjs');
   const {categoryContent,categories}=await import('../src/site-content.mjs');
-  assert.ok(indexablePromptPages.length>=30&&indexablePromptPages.length<=45);
+  assert.ok(indexablePromptPages.length>=35&&indexablePromptPages.length<=45);
   for(const rescued of ['sports-expanded-04','sports-expanded-06','sports-expanded-12']){
    const found=indexablePromptPages.find(p=>p.prompt.id===rescued);
    assert.ok(found,rescued+' must be indexable in sitemap');
    assert.equal(found.modified,'2026-11-23');
   }
+  for(const thickened of ['geography-expanded-11','geography-expanded-07','language-expanded-04','sports-expanded-07','games-expanded-08','practice-9']){
+   const found=indexablePromptPages.find(p=>p.prompt.id===thickened);
+   assert.ok(found,thickened+' must be thickened and in sitemap');
+   assert.equal(found.modified,'2026-11-27');
+  }
   assert.equal(indexablePromptPages.find(p=>p.prompt.id==='practice-17').modified,'2026-11-18');
   assert.equal(indexablePromptPages.find(p=>p.prompt.id==='practice-2').modified,'2026-11-20');
   const sitemapRes=await worker.fetch(new Request('https://krillion-unlimited.app/sitemap.xml'),app.env,{});
   const xml=await sitemapRes.text();
+  const sitemapUrls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>new URL(m[1]).pathname);
+  assert.ok(sitemapUrls.length<100,`sitemap has ${sitemapUrls.length} URLs, expected < 100`);
+  const editorialUrls=sitemapUrls.filter(p=>p==='/'||p.startsWith('/blog/')||['/answer-matching-guide/','/how-to-play/','/krillion-game/','/krillion-endless/','/about/','/terms/','/contact/','/disclaimer/','/privacy/'].includes(p));
+  assert.ok(editorialUrls.length/sitemapUrls.length>=0.2,`editorial share ${(editorialUrls.length/sitemapUrls.length*100).toFixed(1)}% < 20%`);
+  assert.ok(!sitemapUrls.some(p=>/^\/answers\/\d{4}-\d{2}-\d{2}\/$/.test(p)),'dated archives must not be in sitemap');
   for(const page of indexablePromptPages){
    assert.ok(xml.includes(`<loc>https://krillion-unlimited.app${page.path}</loc>`),page.path+' missing from sitemap');
-   const words=promptContent(page.prompt).replace(/<[^>]+>/g,' ').trim().split(/\s+/).length;
-   assert.ok(words>=400,`${page.prompt.id} only has ${words} words`);
   }
-  const thin=promptPages.find(p=>p.noindex);
-  assert.ok(thin,'expected thin prompt pages to be marked noindex');
+  // Sample 10 featured prompt pages across categories: verbatim identical lines < 300 chars and unique text >= 800 chars.
+  const sample10=['geography-expanded-11','geography-expanded-07','language-expanded-04','sports-expanded-04','practice-3','practice-11','sports-expanded-08','practice-6','music-expanded-12','games-expanded-08']
+   .map(id=>indexablePromptPages.find(p=>p.prompt.id===id));
+  const splitBlocks=html=>html.replace(/<[^>]+>/g,'\n').split('\n').map(s=>s.trim()).filter(Boolean);
+  const blockLists=sample10.map(p=>({id:p.prompt.id,blocks:splitBlocks(promptContent(p.prompt))}));
+  const freq=new Map();
+  for(const item of blockLists)for(const b of new Set(item.blocks))freq.set(b,(freq.get(b)||0)+1);
+  const sharedBlocks=[...freq.entries()].filter(([,c])=>c>=2).map(([b])=>b);
+  const sharedChars=sharedBlocks.reduce((n,b)=>n+b.length,0);
+  assert.ok(sharedChars<300,`10-page shared verbatim blocks too large: ${sharedChars} chars (${sharedBlocks.join(' | ')})`);
+  const sharedSet=new Set(sharedBlocks);
+  for(const item of blockLists){
+   const uniqueChars=item.blocks.filter(b=>!sharedSet.has(b)).join(' ').length;
+   assert.ok(uniqueChars>=800,`${item.id} unique body too short: ${uniqueChars} chars`);
+  }
+  const thin=promptPages.find(p=>!p.inSitemap);
+  assert.ok(thin,'expected unthickened prompt pages to be omitted from sitemap');
   assert.ok(!xml.includes(`<loc>https://krillion-unlimited.app${thin.path}</loc>`),thin.path+' should not be in sitemap');
   const thinRes=await worker.fetch(new Request('https://krillion-unlimited.app'+thin.path),app.env,{});
   assert.equal(thinRes.status,200);
   const thinHtml=await thinRes.text();
-  assert.ok(thinHtml.includes('<meta name="robots" content="noindex, follow">'));
-  assert.ok(!thinHtml.includes('adsbygoogle.js'),'thin noindex page should not load adsbygoogle.js');
+  assert.ok(!thinHtml.includes('noindex'),'unthickened prompt page remains accessible without noindex');
+  assert.ok(!thinHtml.includes('adsbygoogle.js'),'unthickened prompt page should not load adsbygoogle.js');
   for(const c of categories){
    const catWords=categoryContent(c.slug).replace(/<[^>]+>/g,' ').trim().split(/\s+/).length;
    assert.ok(catWords>=450,`category ${c.slug} only has ${catWords} words`);
@@ -371,12 +394,14 @@ test('three day rollover preserves dated snapshots, self canonicals and archive 
    const date=today.date;
    const res=await worker.fetch(new Request('https://krillion-unlimited.app/answers/'+date+'/'),app.env,{});const html=await res.text();
    assert.equal(res.status,200);assert.ok(html.includes('rel="canonical" href="https://krillion-unlimited.app/answers/'+date+'/"'));
+   assert.ok(html.includes('<meta name="robots" content="noindex, follow">'),'dated archive must have noindex');
+   assert.ok(!html.includes('adsbygoogle.js'),'noindex dated archive should not load adsbygoogle.js');
    for(const p of today.prompts)assert.ok(html.includes(p.text));
    saved.push({date,html,prompts:today.prompts});
   }
   const index=await worker.fetch(new Request('https://krillion-unlimited.app/answers/'),app.env,{});const text=await index.text();
   const map=await worker.fetch(new Request('https://krillion-unlimited.app/sitemap.xml'),app.env,{});const xml=await map.text();
-  for(const entry of saved){assert.ok(text.includes('/answers/'+entry.date+'/'));assert.ok(xml.includes('/answers/'+entry.date+'/'));}
+  for(const entry of saved){assert.ok(text.includes('/answers/'+entry.date+'/'));assert.ok(!xml.includes('/answers/'+entry.date+'/'),'dated archive must be omitted from sitemap');}
   await app.env.DB.prepare('UPDATE puzzles SET content=? WHERE date=?').bind(JSON.stringify({...DEMO,date:saved[0].date}),saved[0].date).run();
   const old=await worker.fetch(new Request('https://krillion-unlimited.app/answers/'+saved[0].date+'/'),app.env,{});const oldHtml=await old.text();
   for(const p of saved[0].prompts)assert.ok(oldHtml.includes(p.text));
@@ -418,7 +443,8 @@ test('about/privacy use slash canonical policy and sitemap lastmod reflects dail
  const date=etDate();const response=await worker.fetch(new Request('https://krillion-unlimited.app/sitemap.xml'),app.env,{});const xml=await response.text();
  const entries=[...xml.matchAll(/<url>(.*?)<\/url>/g)].map(m=>m[1]);
  for(const entry of entries){assert.equal((entry.match(/<lastmod>/g)||[]).length,1);const value=entry.match(/<lastmod>(.*?)<\/lastmod>/)[1];assert.ok(Number.isFinite(Date.parse(value)));}
- for(const path of ['/','/answers/','/answers/today/','/answers/'+date+'/'])assert.ok(xml.includes('<loc>https://krillion-unlimited.app'+path+'</loc><lastmod>'+date+'</lastmod>'));
+ for(const path of ['/','/answers/','/answers/today/'])assert.ok(xml.includes('<loc>https://krillion-unlimited.app'+path+'</loc><lastmod>'+date+'</lastmod>'));
+ assert.ok(!xml.includes('<loc>https://krillion-unlimited.app/answers/'+date+'/</loc>'));
  const {lastModified,PAGE_DATES}=await import('../src/content-updates.mjs');assert.equal(lastModified('/about/','2026-11-09',[]),'2026-11-10');
  assert.equal(lastModified('/categories/','2026-11-02',[]),PAGE_DATES['/categories/']);
  assert.equal(lastModified('/prompts/','2026-11-02',[]),PAGE_DATES['/prompts/']);
@@ -590,7 +616,8 @@ test('saved answer editions survive total D1 outage without fabricating missing 
   for(const path of ['/answers/','/answers/today/','/answers/'+date+'/','/sitemap.xml']){
    const response=await worker.fetch(new Request('https://krillion-unlimited.app'+path),app.env,{});
    assert.equal(response.status,200,path);const html=await response.text();
-   assert.ok(html.includes('/answers/'+date+'/'),path);
+   if(path==='/sitemap.xml')assert.ok(!html.includes('/answers/'+date+'/'),path);
+   else assert.ok(html.includes('/answers/'+date+'/'),path);
    if(path==='/answers/'+date+'/'){
     assert.equal((html.match(/class="daily-prompt"/g)||[]).length,7);
     for(const p of puzzle.prompts)for(const a of p.answers)assert.ok(html.includes(a.answer.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;')));

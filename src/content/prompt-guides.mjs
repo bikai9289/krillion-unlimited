@@ -171,7 +171,7 @@ export const PROMPT_GUIDES = {
     ],
     examples: [
       ['Ω', 'A Greek Unicode symbol; type the English name Omega instead.'],
-      ['Lamba', 'A common misspelling of Lambda—include the letter b.'],
+      ['Gimel', 'The third letter of the Hebrew alphabet, not one of the 24 Greek letters.'],
       ['Aleph', 'The first letter of the Hebrew alphabet, not the Greek alphabet.'],
       ['Digamma', 'An archaic Greek letter outside the standard 24-letter classical alphabet.'],
     ],
@@ -446,6 +446,102 @@ export const PROMPT_GUIDES = {
       ['Joker', 'An extra wild card outside the four suits.'],
       ['Cups', 'A suit in Italian, Spanish and Tarot decks, not a French-suited deck.'],
       ['♠', 'A suit symbol; type the English word Spades instead.'],
+    ],
+  },
+  'geography-expanded-11': {
+    scope: 'Name one of the six sovereign states that share a land border with Italy: France, Switzerland, Austria, Slovenia, San Marino or Vatican City. Maritime neighbours across the Adriatic or Tyrrhenian Seas do not qualify.',
+    heading: 'Four Alpine neighbours and two enclaved microstates',
+    paragraphs: [
+      'Italy’s land frontier divides cleanly into two geographic groups. Along the northern Alpine arc, moving west to east, Italy borders four countries: France, Switzerland, Austria and Slovenia. Inside the Italian peninsula itself, Italy completely surrounds two independent microstates: San Marino (near the Adriatic coast between Emilia-Romagna and Marche) and Vatican City (inside Rome).',
+      'Vatican City explicitly accepts two stored aliases—“Vatican” and “Holy See”—while the other five countries use their standard English names with no extra aliases. Capitalization is normalized, so typing "san marino" or "vatican" matches cleanly.',
+      'The most frequent trap under a 25-second timer is naming a nearby Mediterranean or Adriatic country that faces Italy only by sea. Croatia lies just across the narrow Istrian peninsula from Trieste, separated from Italy by Slovenia’s short Adriatic coastline; Malta, Tunisia, Greece and Albania are separated by open water; and Monaco sits entirely inside France, a short drive west of the Italian border at Ventimiglia.',
+      'Also watch out for islands and regions that are not sovereign neighbours: Corsica belongs to France (and has no land crossing to Italy), while Sicily and Sardinia are Italian regions. In the prepared bank, France (10 pts), Switzerland (15 pts) and Austria (30 pts) cover the familiar Alpine picks, Slovenia sits at 60 pts, San Marino at 85 pts and Vatican City at 100 pts.',
+    ],
+    examples: [
+      ['Croatia', 'Faces Italy across the Adriatic Sea, separated on land by Slovenia.'],
+      ['Monaco', 'Enclaved on land by France; it does not touch the Italian border.'],
+      ['Malta', 'An island nation south of Sicily with no land boundary with Italy.'],
+      ['Corsica', 'A French island west of mainland Italy, not a sovereign land neighbour.'],
+    ],
+  },
+  'geography-expanded-07': {
+    scope: 'Name one of Canada’s ten provinces: Ontario, Quebec, British Columbia, Alberta, Manitoba, Saskatchewan, Nova Scotia, New Brunswick, Newfoundland and Labrador, or Prince Edward Island. Canada’s three northern territories are excluded.',
+    heading: 'Ten Canadian provinces versus three northern territories',
+    paragraphs: [
+      'Canada is divided into ten provinces and three territories, and this prompt specifically asks for a province. Moving west to east, the ten accepted entries are British Columbia, Alberta, Saskatchewan, Manitoba, Ontario, Quebec, New Brunswick, Nova Scotia, Prince Edward Island, and Newfoundland and Labrador.',
+      'Three handy aliases are built into this bank so you do not lose seconds typing long names: "BC" matches British Columbia, "PEI" matches Prince Edward Island, and "Newfoundland" matches Newfoundland and Labrador. The remaining seven provinces use their full English names without postal abbreviations—typing "ON", "QC" or "AB" will miss.',
+      'Yukon, Northwest Territories and Nunavut are the classic timer traps. All three are top-level Canadian subdivisions on the map, yet constitutionally they are federal territories rather than provinces and are excluded from this ten-entry set. Likewise, major cities such as Toronto, Montreal, Vancouver or Ottawa are municipalities rather than provinces.',
+      'Do not confuse Maritime or Atlantic regional groupings with individual province names—typing "Maritimes" or "Atlantic Canada" will be rejected. In the prepared tiers, Ontario (10 pts), Quebec and British Columbia (15 pts) sit near the top, Alberta and Manitoba earn 30 pts, Saskatchewan and Nova Scotia earn 60 pts, New Brunswick and Newfoundland and Labrador earn 85 pts, and Prince Edward Island earns 100 pts.',
+    ],
+    examples: [
+      ['Yukon', 'One of Canada’s three northern territories, not one of the ten provinces.'],
+      ['Nunavut', 'A Canadian territory created in 1999, outside the ten-province list.'],
+      ['Northwest Territories', 'A federal territory rather than a Canadian province.'],
+      ['Toronto', 'The capital city of Ontario, not a province name.'],
+    ],
+  },
+  'language-expanded-04': {
+    scope: 'Name one of the six official languages of the United Nations: Arabic, Chinese, English, French, Russian or Spanish. Widely spoken world languages outside that six-language charter set do not match.',
+    heading: 'The six UN official languages and why other major tongues miss',
+    paragraphs: [
+      'The United Nations operates with exactly six official languages: Chinese, English, French, Russian and Spanish (adopted at the UN’s founding) plus Arabic (added as the sixth official language in 1973). Every entry in this question uses its single-word English name with no extra aliases.',
+      'Because several other languages have massive global speaker counts or serve as official languages in the European Union or international courts, players frequently guess German, Portuguese, Hindi, Japanese or Italian under time pressure. None of those is one of the six UN official languages.',
+      'Pay attention to exact naming for Chinese: this bank stores "Chinese" rather than a specific spoken variety such as "Mandarin" or "Cantonese". Submit the broad UN language label itself so the matcher recognizes it immediately.',
+      'With six accepted entries, the prepared fallback scale maps cleanly across every tier: English (10 pts), French (15 pts), Spanish (30 pts), Arabic (60 pts), Chinese (85 pts) and Russian (100 pts). Keep your input to one single language word.',
+    ],
+    examples: [
+      ['German', 'Widely spoken in Europe and an EU official language, but not a UN official language.'],
+      ['Portuguese', 'Spoken across multiple continents, yet outside the six UN official languages.'],
+      ['Hindi', 'One of the world’s largest languages by speakers, not among the six UN official languages.'],
+      ['Japanese', 'A major international language, but not an official language of the United Nations.'],
+    ],
+  },
+  'sports-expanded-07': {
+    scope: 'Name one of the six apparatus events in men’s artistic gymnastics: Floor exercise, Pommel horse, Still rings, Vault, Parallel bars or Horizontal bar. Women-only apparatus and rhythmic hand apparatus are excluded.',
+    heading: 'Six men’s artistic apparatus and supported shorthand aliases',
+    paragraphs: [
+      'Men’s artistic gymnastics consists of six apparatus events—two more than the women’s programme. Floor exercise and Vault are shared by both men and women, while Pommel horse, Still rings, Parallel bars and Horizontal bar are unique to men’s competition.',
+      'Three concise aliases are stored in this bank: "floor" matches Floor exercise, "rings" matches Still rings, and "high bar" matches Horizontal bar. Pommel horse, Vault and Parallel bars require their displayed names—typing bare "horse" or "bars" is too ambiguous and will not match.',
+      'Do not mix up men’s and women’s apparatus under a short clock. Uneven bars and Balance beam belong exclusively to women’s artistic gymnastics, while Trampoline is a separate Olympic gymnastics discipline and Ribbon/Hoop belong to rhythmic gymnastics.',
+      'In the prepared fallback set, Floor exercise sits at 10 pts, Pommel horse at 15 pts, Still rings at 30 pts, Vault at 60 pts, Parallel bars at 85 pts and Horizontal bar (or High bar) at 100 pts.',
+    ],
+    examples: [
+      ['Uneven bars', 'A women’s artistic gymnastics apparatus, not part of the men’s six-event programme.'],
+      ['Balance beam', 'Contested in women’s artistic gymnastics rather than men’s.'],
+      ['Trampoline', 'A separate Olympic gymnastics discipline outside artistic gymnastics.'],
+      ['Ribbon', 'A hand apparatus used in rhythmic gymnastics, not men’s artistic gymnastics.'],
+    ],
+  },
+  'games-expanded-08': {
+    scope: 'Name one of the four piece types a pawn may promote to upon reaching the eighth rank in standard chess: Queen, Rook, Bishop or Knight. Kings and pawns are illegal promotion choices.',
+    heading: 'Why promotion allows only four pieces (and underpromotion counts)',
+    paragraphs: [
+      'When a pawn reaches the far rank of the board in standard chess, it must immediately be exchanged for a Queen, Rook, Bishop or Knight of the same colour. Choosing anything other than a Queen is called underpromotion—often to a Knight to deliver an immediate fork or check, or to a Rook/Bishop to avoid stalemate.',
+      'Two standard chess pieces are strictly forbidden by the laws of chess: a pawn can never promote to a second King, and it cannot remain a Pawn on the back rank. Because this question asks specifically for promotion targets rather than all chess piece types, King and Pawn are rejected even though both appear on a chessboard.',
+      'Use the formal English piece names only—no extra aliases are stored. Informal words like "castle" for Rook or "horse" for Knight will miss, and chess-variant fairy pieces such as Archbishop or Chancellor lie outside standard chess rules.',
+      'Across the four valid promotion choices, the prepared fallback scale assigns Queen to 10 pts, Rook to 30 pts, Bishop to 60 pts and Knight to 100 pts.',
+    ],
+    examples: [
+      ['King', 'Illegal in standard chess; a pawn can never promote to a second king.'],
+      ['Pawn', 'A pawn reaching the last rank must change piece type and cannot stay a pawn.'],
+      ['Castle', 'An informal nickname for a Rook; enter Rook instead.'],
+      ['Archbishop', 'A fairy chess piece used in Capablanca chess, not standard chess.'],
+    ],
+  },
+  'practice-9': {
+    scope: 'Name one of the five US states that have a Pacific Ocean coastline: California, Oregon, Washington, Alaska or Hawaii. Landlocked western states and US Pacific territories do not qualify.',
+    heading: 'Three contiguous West Coast states plus Alaska and Hawaii',
+    paragraphs: [
+      'Five US states directly border the Pacific Ocean. Along the contiguous West Coast from south to north sit California, Oregon and Washington; beyond the Lower 48, Alaska borders the North Pacific and Bering Sea while Hawaii is an archipelago entirely surrounded by the central Pacific.',
+      'Enter one full state name. Two-letter US postal codes (CA, OR, WA, AK, HI) are not stored as aliases for this prompt, and adding the word "state" (such as "Washington state") is unnecessary—plain "Washington" matches cleanly.',
+      'Two common traps catch players in timed rounds: nearby western states like Nevada, Idaho and Arizona lie close to the Pacific region without touching the ocean, while Guam, American Samoa and the Northern Mariana Islands are US Pacific territories rather than US states. Washington, D.C. is a federal district on the East Coast, not the state of Washington.',
+      'In the prepared fallback bank, California sits at 10 pts, Hawaii at 15 pts, Alaska at 60 pts, Oregon at 85 pts and Washington at 100 pts.',
+    ],
+    examples: [
+      ['Nevada', 'Borders California and Oregon, but is completely landlocked.'],
+      ['Idaho', 'A Pacific Northwest state with no ocean coastline.'],
+      ['Guam', 'A US Pacific territory rather than one of the fifty US states.'],
+      ['District of Columbia', 'The US federal district on the East Coast, not a Pacific-bordering state.'],
     ],
   },
 };

@@ -53,7 +53,7 @@ export function homePage(lang='en',env={}) {
  body=body.replace('<h1 aria-label="Krillion Unlimited">Think rare.<br><em>Dive deeper.</em></h1>','<h1>Krillion Unlimited</h1>');
  body=body.replace('<section class="ocean"','<section id="game" class="ocean"');
  body=body.replace('<div class="game-hud">','<div class="game-cover" id="game-cover"><p class="eyebrow">FREE · SEVEN QUESTIONS · NO DAILY CAP</p><h2>Ready to dive deeper?</h2><p>One answer can change your whole dive.</p><button class="primary" id="play-now">▶ Play Now <span>↘</span></button><p id="launch-status" role="status">Your ocean is ready.</p></div><div class="game-hud">');
- body=body.replace('<button data-help>HOW TO PLAY <span>↗</span></button>','<a href="/how-to-play/">HOW TO PLAY ↗</a><a href="/answers/today/">ANSWERS ↗</a>');
+ body=body.replace('<button data-help>HOW TO PLAY <span>↗</span></button>','<a href="/how-to-play/">HOW TO PLAY</a><a href="/answers/today/">ANSWERS</a><a href="/categories/">CATEGORIES</a><a href="/blog/">BLOG</a>');
  body=body.replace('<div class="play-view"','<div hidden class="play-view"').replace('<div class="result-view"','<div hidden class="result-view"');
  body=body.replace('<h2 id="question">Loading your first question…</h2>','<h2 id="question">Name a planet in our solar system</h2>');
  body=body.replace('<button data-home>RESTART ↻</button>','<button data-help>PAUSE / HELP</button><button data-home>RESTART ↻</button>');

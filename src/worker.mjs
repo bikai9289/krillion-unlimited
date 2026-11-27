@@ -4,7 +4,7 @@ import {computeSitemapPromptMtimes as computeSitemapFromStore,recordCompletedRun
 import {SITEMAP_PROMPT_MTIME_KEY,STATS_CACHE_TTL_MS,loadOrRefreshStatsCache,useStatsCache,writeStatsCache} from './stats-cache.mjs';
 import {lastModified} from './content-updates.mjs';
 import {archivePage,todayHub,archiveIndex,validDate} from './answer-archives.mjs';
-import {promptPages,indexablePromptPages,renderPromptPage,hydrateHomepage,breadcrumbs} from './prompt-pages.mjs';
+import {promptPages,indexablePromptPages,renderPromptPage,hydrateHomepage,breadcrumbs,categoryFor} from './prompt-pages.mjs';
 import {sitemapPaths,siteNavigation,siteFooter} from './site-content.mjs';
 import { SITE } from './config.mjs';
 import { documents } from './docs.mjs';
@@ -98,7 +98,7 @@ async function saveSample(env, puzzle) {
   if (puzzle.sample) await env.DB.prepare('INSERT OR IGNORE INTO puzzles(date,day_number,source,content) VALUES(?,?,?,?)').bind(puzzle.date, puzzle.dayNumber, puzzle.source, JSON.stringify(puzzle)).run();
 }
 function promptDTO(puzzle) {
-  return { date: puzzle.date, dayNumber: puzzle.dayNumber, sample: !!puzzle.sample, source: puzzle.source, resetsAt: resetAt(puzzle.date), prompts: puzzle.prompts.map(({ id, text, rarity }) => ({ id, text, ...(rarity?{rarity}:{}) })) };
+  return { date: puzzle.date, dayNumber: puzzle.dayNumber, sample: !!puzzle.sample, source: puzzle.source, resetsAt: resetAt(puzzle.date), prompts: puzzle.prompts.map(p => ({ id: p.id, text: p.text, category: categoryFor(p), ...(p.rarity?{rarity:p.rarity}:{}) })) };
 }
 async function puzzleForRun(env, run) {
   const row = await env.DB.prepare('SELECT content FROM run_puzzles WHERE run_id=?').bind(run.id).first();
@@ -295,7 +295,7 @@ export default {
       if (url.pathname === '/robots.txt') return headers(new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://krillion-unlimited.app/sitemap.xml\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}}));
       if(url.pathname==='/sitemap.xml'){
         const modified=await sitemapPromptMtimes(env);
-        const sitemapUrlPaths=[...sitemapPaths,...indexablePromptPages.map(p=>p.path),...dates.map(d=>`/answers/${d}/`)];
+        const sitemapUrlPaths=[...sitemapPaths,...indexablePromptPages.map(p=>p.path)];
         const xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemapUrlPaths.map(p=>`<url><loc>${SITE.origin}${p}</loc><lastmod>${lastModified(p,etDate(),promptPages,modified)}</lastmod></url>`).join('')+'</urlset>';
         return headers(new Response(request.method==='HEAD'?null:xml,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'no-store'}}));
       }
