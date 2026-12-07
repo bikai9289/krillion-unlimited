@@ -74,3 +74,23 @@
 提交统一用第 2 节的标准信息；名称写 `Krillion Unlimited (krillion-unlimited.app)`，描述里保留 “independent, not affiliated with krillion.io”。
 
 完成标准：两个月内引用域 ≥ 20、DR ≥ 10；先拿下 wordleverse + alldle 两家收录。
+
+---
+
+## 5. 2026-12-07 外链补齐执行清单（引用域 2 → 8+）
+
+当前 GSC 已收录引用域：2 家（`wordleverse.net` 9 条、`alldle.net` 1 条，全指首页）。本轮目标：
+
+### A. 剩余 4 家同榜目录站
+1. `playdaily.org` — 联系入口：`https://playdaily.org/contact`（邮件/表单申请收录或互链）
+2. `onlineparty.games` — 提交入口：`https://onlineparty.games/submit-game`
+3. `browsergames.gg` — 提交入口：`https://browsergames.gg/submit`
+4. `everythingle.com` — 确认是否有联系/收录入口（此前未发现公开提交页）
+
+### B. 优先外链平台（`https://www.lxx.ai/`，Google 账号登录）及 DR 30–50 外链分配
+按巡检建议补 3–5 条 DR 30–50 外链，不再全部指向首页：
+- **锚文本 `krillion`** → `https://krillion-unlimited.app/`（1–2 条）
+- **锚文本 `krillion unlimited`** → `https://krillion-unlimited.app/`（1–2 条）
+- **锚文本 `krillion prompts` / `krillion unlimited prompts`** → `https://krillion-unlimited.app/prompts/`（1 条）
+
+> 注：以上所有渠道严禁在未登录/遇验证码时自动绕过；通过交互浏览器提交并在需要 Google 登录或人工确认时由站长完成。
