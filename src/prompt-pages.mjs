@@ -45,7 +45,7 @@ function promptTitle(prompt){
   if(base.length<=60)return base;
   return base.slice(0,57).replace(/\s+\S*$/,'')+'…';
 }
-export const promptPages = PRACTICE_BANK.filter(p=>published.includes(p.id)).map(prompt=>({prompt,inSitemap:hasDeepGuide(prompt.id),skipAds:!hasDeepGuide(prompt.id),noindex:false,modified:PROMPT_MODIFIED[prompt.id]||'2026-11-18',path:`/prompts/${promptSlug(prompt)}/`,h1:prompt.text,title:promptTitle(prompt),description:`Accepted answer scope, prepared rarity tiers and examples for “${prompt.text}” in our independent question bank.`}));
+export const promptPages = PRACTICE_BANK.filter(p=>published.includes(p.id)).map(prompt=>({prompt,inSitemap:hasDeepGuide(prompt.id),skipAds:!hasDeepGuide(prompt.id),noindex:!hasDeepGuide(prompt.id),modified:PROMPT_MODIFIED[prompt.id]||'2026-11-18',path:`/prompts/${promptSlug(prompt)}/`,h1:prompt.text,title:promptTitle(prompt),description:`Accepted answer scope, prepared rarity tiers and examples for “${prompt.text}” in our independent question bank.`}));
 export const indexablePromptPages = promptPages.filter(p=>p.inSitemap);
 export function categoryRecord(prompt){
  return categories.find(c=>c.ids.includes(prompt.id))||null;

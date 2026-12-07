@@ -335,14 +335,22 @@ test('sitemap converges to featured deep prompt guides under 100 URLs, compresse
    const uniqueChars=item.blocks.filter(b=>!sharedSet.has(b)).join(' ').length;
    assert.ok(uniqueChars>=800,`${item.id} unique body too short: ${uniqueChars} chars`);
   }
-  const thin=promptPages.find(p=>!p.inSitemap);
-  assert.ok(thin,'expected unthickened prompt pages to be omitted from sitemap');
-  assert.ok(!xml.includes(`<loc>https://krillion-unlimited.app${thin.path}</loc>`),thin.path+' should not be in sitemap');
+  const nonSitemap=promptPages.filter(p=>!p.inSitemap);
+  assert.ok(nonSitemap.length>=60,'expected non-sitemap prompt pages to be omitted from sitemap');
+  for(const page of nonSitemap){
+   assert.equal(page.noindex,true,page.path+' must be marked noindex');
+   assert.ok(!xml.includes(`<loc>https://krillion-unlimited.app${page.path}</loc>`),page.path+' should not be in sitemap');
+  }
+  const thin=nonSitemap[0];
   const thinRes=await worker.fetch(new Request('https://krillion-unlimited.app'+thin.path),app.env,{});
   assert.equal(thinRes.status,200);
   const thinHtml=await thinRes.text();
-  assert.ok(!thinHtml.includes('noindex'),'unthickened prompt page remains accessible without noindex');
+  assert.ok(thinHtml.includes('<meta name="robots" content="noindex, follow">'),'non-sitemap prompt page must include noindex, follow');
   assert.ok(!thinHtml.includes('adsbygoogle.js'),'unthickened prompt page should not load adsbygoogle.js');
+  const featuredRes=await worker.fetch(new Request('https://krillion-unlimited.app'+indexablePromptPages[0].path),app.env,{});
+  assert.equal(featuredRes.status,200);
+  const featuredHtml=await featuredRes.text();
+  assert.ok(!featuredHtml.includes('noindex'),'sitemap prompt page must remain indexable');
   for(const c of categories){
    const catWords=categoryContent(c.slug).replace(/<[^>]+>/g,' ').trim().split(/\s+/).length;
    assert.ok(catWords>=450,`category ${c.slug} only has ${catWords} words`);
