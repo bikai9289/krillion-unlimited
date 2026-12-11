@@ -457,6 +457,11 @@ test('about/privacy use slash canonical policy and sitemap lastmod reflects dail
  assert.equal(lastModified('/categories/','2026-11-02',[]),PAGE_DATES['/categories/']);
  assert.equal(lastModified('/prompts/','2026-11-02',[]),PAGE_DATES['/prompts/']);
  assert.notEqual(lastModified('/how-to-play/','2026-11-02',[]),'2026-11-02');
+ const {indexablePromptPages}=await import('../src/prompt-pages.mjs');
+ for(const sample of indexablePromptPages.slice(0,5)){
+  assert.equal(lastModified(sample.path,date,indexablePromptPages,new Map([[sample.prompt.id,date+'T12:00:00Z']])),sample.modified,'prompt lastmod must stay on editorial date');
+  assert.ok(xml.includes(`<loc>https://krillion-unlimited.app${sample.path}</loc><lastmod>${sample.modified}</lastmod>`),sample.path+' sitemap lastmod must match editorial date');
+ }
  app.env.DB.close();
 });
 

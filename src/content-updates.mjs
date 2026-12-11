@@ -28,16 +28,11 @@ export const PAGE_DATES = {
   '/blog/why-valid-trivia-answers-get-rejected/': '2026-11-23',
   '/blog/daily-vs-endless-trivia-practice/': '2026-11-23',
 };
-export function lastModified(path, today, promptPages, statisticDates = new Map()) {
+export function lastModified(path, today, promptPages) {
   const archive=path.match(/^\/answers\/(\d{4}-\d{2}-\d{2})\/$/);
   if(archive)return archive[1];
   if(path==='/'||path==='/answers/today/'||path==='/answers/')return today;
   const prompt=promptPages.find(p=>p.path===path);
-  if(prompt){
-    const editorial=prompt.modified||PAGE_DATES[path]||CONTENT_UPDATED;
-    const recorded=statisticDates.get(prompt.prompt.id);
-    const observed=recorded?recorded.slice(0,10):'';
-    return observed&&observed>editorial?observed:editorial;
-  }
+  if(prompt)return prompt.modified||PAGE_DATES[path]||CONTENT_UPDATED;
   return PAGE_DATES[path]||CONTENT_UPDATED;
 }
