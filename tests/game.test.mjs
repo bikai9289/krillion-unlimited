@@ -663,3 +663,36 @@ test('published matching examples remain consistent with configured aliases',()=
  for(const abbreviation of ['N','S','E','W'])assert.equal(matchAnswer(abbreviation,directions),null);
  for(const answer of directions)assert.equal(matchAnswer(answer.answer,directions)?.answer,answer.answer);
 });
+
+test('analytics config, cover mode picker, top prompt CTA and legal AdSense isolation work consistently',async()=>{
+ const app=service();
+ app.env.GA4_ID='G-TEST12345';
+ app.env.CLARITY_ID='claritytest';
+ try{
+  const homeRes=await worker.fetch(new Request('https://krillion-unlimited.app/'),app.env,{});
+  const homeHtml=await homeRes.text();
+  assert.ok(homeHtml.includes('id="runtime-config"'),'homepage must include runtime-config');
+  assert.ok(homeHtml.includes('G-TEST12345')&&homeHtml.includes('claritytest'),'runtime-config must pass GA4 and Clarity IDs');
+  assert.ok(homeHtml.includes('data-cover-mode="daily"')&&homeHtml.includes('data-cover-mode="unlimited"'),'homepage cover must offer mode switch');
+  assert.ok(homeHtml.includes('<a href="/" class="brand">'),'homepage brand link must point to /');
+  assert.ok(homeHtml.includes('<title>Krillion Unlimited — Free Trivia, No Daily Limit</title>'),'homepage title must stay unchanged');
+  const promptRes=await worker.fetch(new Request('https://krillion-unlimited.app/prompts/name-a-position-in-the-standard-baseball-defensive-lineup/'),app.env,{});
+  const promptHtml=await promptRes.text();
+  assert.ok(promptHtml.includes('content-play-top'),'prompt page must include top Play CTA');
+  assert.ok(promptHtml.includes('/analytics.mjs'),'prompt page must include analytics module');
+  const fakeStatic='<!doctype html><html><head><meta name="google-adsense-account" content="ca-pub-9075788664903083"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9075788664903083" crossorigin="anonymous"></script></head><body><h1>Legal</h1></body></html>';
+  app.env.ASSETS={fetch:async()=>new Response(fakeStatic,{status:200,headers:{'Content-Type':'text/html; charset=utf-8'}})};
+  for(const legalPath of ['/terms/','/contact/','/disclaimer/','/privacy/']){
+   const r=await worker.fetch(new Request('https://krillion-unlimited.app'+legalPath),app.env,{});
+   const html=await r.text();
+   assert.equal(r.status,200,legalPath);
+   assert.ok(!html.includes('adsbygoogle.js'),legalPath+' must not load AdSense');
+   assert.ok(!html.includes('google-adsense-account'),legalPath+' must not include AdSense meta');
+   assert.ok(html.includes('/analytics.mjs')&&html.includes('G-TEST12345'),legalPath+' must include analytics bootstrap');
+  }
+  const endlessRes=await worker.fetch(new Request('https://krillion-unlimited.app/krillion-endless/'),app.env,{});
+  const endlessHtml=await endlessRes.text();
+  assert.ok(endlessHtml.includes('adsbygoogle.js'),'content page must keep AdSense');
+  assert.ok(endlessHtml.includes('/analytics.mjs'),'content page must include analytics bootstrap');
+ }finally{app.env.DB.close();}
+});

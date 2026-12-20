@@ -1,8 +1,8 @@
 {
   "name": "Krillion Unlimited",
-  "words": 450,
+  "words": 453,
   "krillion": 7,
-  "density": 1.5555555555555556,
+  "density": 1.545253863134658,
   "documents": [
     "/llms.txt",
     "/pricing.md",

@@ -2,6 +2,7 @@ import { promptHint } from './prompt-hints.mjs';
 import { sportsGuide } from './sports-guide.mjs';
 import { categoryGuide } from './category-guides.mjs';
 import { PRACTICE_BANK } from './practice.mjs';
+import { SITE } from './config.mjs';
 import { TIERS } from '../public/rules.mjs';
 
 export const ORIGIN = 'https://krillion-unlimited.app';
@@ -34,10 +35,10 @@ export const pages = [
   {path:'/categories/',slug:'categories',title:'Krillion Categories — Geography, Sports, Science & More',h1:'Krillion Categories',description:'Explore music, language, games, geography, sports, science, calendar and more subject prompts from our prepared question bank, with examples and practical answer tips.'},
   ...categories.map(c=>({path:`/categories/${c.slug}/`,slug:`categories-${c.slug}`,title:`Krillion ${c.name} — Questions, Examples & Practice`,h1:`Krillion ${c.name}`,description:`Explore ${c.name.toLowerCase()} questions in our independent Krillion question bank, see prompt examples and start a seven-question dive.`})),
   {path:'/about/',slug:'about',title:'About Krillion Unlimited — Independent Trivia',h1:'About Krillion Unlimited',description:'An independent browser trivia game with its own curated question bank, free Daily and Unlimited dives, and server-checked scores.'},
-  {path:'/terms/',slug:'terms',title:'Terms - Krillion Unlimited',h1:'Krillion Unlimited Terms',description:'Terms for free play, server-checked scores, our independent answer bank and acceptable use.'},
-  {path:'/contact/',slug:'contact',title:'Contact - Krillion Unlimited',h1:'Contact Krillion Unlimited',description:'Contact us about game bugs, answer corrections, advertising, partnerships and privacy requests.'},
-  {path:'/disclaimer/',slug:'disclaimer',title:'Disclaimer - Krillion Unlimited',h1:'Disclaimer',description:'Our independent status, answer accuracy limits and trademark information.'},
-  {path:'/privacy/',slug:'privacy',title:'Privacy — Krillion Unlimited',h1:'Krillion Unlimited Privacy',description:'How browser storage, the essential player cookie, server-held scores and optional feedback are used by this trivia game.'},
+  {path:'/terms/',slug:'terms',skipAds:true,isLegal:true,title:'Terms - Krillion Unlimited',h1:'Krillion Unlimited Terms',description:'Terms for free play, server-checked scores, our independent answer bank and acceptable use.'},
+  {path:'/contact/',slug:'contact',skipAds:true,isLegal:true,title:'Contact - Krillion Unlimited',h1:'Contact Krillion Unlimited',description:'Contact us about game bugs, answer corrections, advertising, partnerships and privacy requests.'},
+  {path:'/disclaimer/',slug:'disclaimer',skipAds:true,isLegal:true,title:'Disclaimer - Krillion Unlimited',h1:'Disclaimer',description:'Our independent status, answer accuracy limits and trademark information.'},
+  {path:'/privacy/',slug:'privacy',skipAds:true,isLegal:true,title:'Privacy — Krillion Unlimited',h1:'Krillion Unlimited Privacy',description:'How browser storage, the essential player cookie, server-held scores and optional feedback are used by this trivia game.'},
 ];
 export const sitemapPaths = ['/', ...pages.map(p=>p.path)];
 export const siteNavigation = `<header class="nav"><a class="brand" href="/">krillion<span>✳</span><small>UNLIMITED</small></a><nav aria-label="Main navigation"><a href="/#game">Play</a><a href="/how-to-play/">How to play</a><a href="/answers/today/">Today’s answers</a><a href="/categories/">Categories</a><a href="/prompts/">Prompts</a><a href="/blog/">Blog</a></nav></header>`;
@@ -58,11 +59,15 @@ export function categoryContent(slug) {
 export function todayContent(puzzle) {
   return `<p class="scope-note">For <strong>krillion-unlimited.app</strong> only. These are our independently assembled Daily prompts and accepted entries, not answers for krillion.io or another site.</p><p>Daily date: <time datetime="${escapeHTML(puzzle.date)}">${escapeHTML(puzzle.date)}</time>. The puzzle resets at midnight in America/New_York. Unlimited draws a different mix, so these answers may not match an Unlimited dive.</p><a class="primary content-play" href="/?mode=daily&play=1#game">Play today’s Daily dive <span>↘</span></a><h2>Hints first, spoilers second</h2><p>Read the prompt, choose a safe answer, then consider something less obvious. Each answer panel starts closed. Opening it reveals the prepared answer list and point values.</p>${puzzle.prompts.map((p,i)=>`<section class="daily-prompt"><h2>${i+1}. ${escapeHTML(p.text)}</h2><p>Hint: ${escapeHTML(promptHint(p))}</p><details><summary>Reveal accepted answers for question ${i+1}</summary><ul>${p.answers.map(a=>`<li>${escapeHTML(a.answer)} <strong>${TIERS[a.tier].score} pts · ${TIERS[a.tier].score*10}m</strong></li>`).join('')}</ul></details></section>`).join('')}<p>Scores use the saved tiers for this edition: observed after the 100-browser threshold, otherwise editorial fallback. <a href="/how-to-play/">Read the scoring rules</a> or <a href="/answers/">see general answer help</a>.</p>`;
 }
+export function analyticsBootstrap(env={}) {
+  const cfg=JSON.stringify({plausible:SITE.analytics.plausible,ga4:env.GA4_ID||'',clarity:env.CLARITY_ID||'',origin:ORIGIN,local:env.LOCAL_DEVELOPMENT==='true'}).replace(/</g,'\\u003c');
+  return `<script id="runtime-config" type="application/json">${cfg}</script><script type="module" src="/analytics.mjs"></script>`;
+}
 export function documentHead(page,env={}) {
   const verification=env.GSC_VERIFY?`<meta name="google-site-verification" content="${escapeHTML(env.GSC_VERIFY)}">`:'';
   const robots=page.noindex?'<meta name="robots" content="noindex, follow">':'';
   const adsense=(page.noindex||page.skipAds)?'':'<meta name="google-adsense-account" content="ca-pub-9075788664903083"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9075788664903083" crossorigin="anonymous"></script>';
-  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(page.title)}</title><meta name="description" content="${escapeHTML(page.description)}">${robots}<link rel="canonical" href="${ORIGIN}${page.path}"><meta property="og:title" content="${escapeHTML(page.title)}"><meta property="og:description" content="${escapeHTML(page.description)}"><meta property="og:url" content="${ORIGIN}${page.path}"><meta property="og:image" content="${ORIGIN}/assets/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/game.css"><link rel="stylesheet" href="/content.css">${verification}${adsense}`;
+  return `<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHTML(page.title)}</title><meta name="description" content="${escapeHTML(page.description)}">${robots}<link rel="canonical" href="${ORIGIN}${page.path}"><meta property="og:title" content="${escapeHTML(page.title)}"><meta property="og:description" content="${escapeHTML(page.description)}"><meta property="og:url" content="${ORIGIN}${page.path}"><meta property="og:image" content="${ORIGIN}/assets/og.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/game.css"><link rel="stylesheet" href="/content.css">${verification}${adsense}${analyticsBootstrap(env)}`;
 }
 export function dynamicTodayPage(puzzle,env={}) {
   const base=pages.find(p=>p.slug==='answers-today');const page={...base,title:`Krillion Answers Today — ${puzzle.date} | Our Daily Dive`};

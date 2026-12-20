@@ -5,7 +5,7 @@ import {SITEMAP_PROMPT_MTIME_KEY,STATS_CACHE_TTL_MS,loadOrRefreshStatsCache,useS
 import {lastModified} from './content-updates.mjs';
 import {archivePage,todayHub,archiveIndex,validDate} from './answer-archives.mjs';
 import {promptPages,indexablePromptPages,renderPromptPage,hydrateHomepage,breadcrumbs,categoryFor} from './prompt-pages.mjs';
-import {sitemapPaths,siteNavigation,siteFooter} from './site-content.mjs';
+import {pages,sitemapPaths,siteNavigation,siteFooter,analyticsBootstrap} from './site-content.mjs';
 import { SITE } from './config.mjs';
 import { documents } from './docs.mjs';
 import { homePage } from './html.mjs';
@@ -288,7 +288,18 @@ export default {
         const assetPath='/site'+(known==='/'?'/':known.replace(/\/$/,'')+'/')+'index.html';
         const exported=await env.ASSETS.fetch(new Request(new URL(assetPath,url),{method:request.method}));
         if(exported.ok){let html=request.method==='HEAD'?null:await exported.text();
-          if(html&&env.GSC_VERIFY)html=html.replace('</head>','<meta name="google-site-verification" content="'+String(env.GSC_VERIFY).replace(/[&<>"']/g,'')+'"></head>');
+          if(html){
+            const pageMeta=pages.find(p=>p.path===known);
+            if(pageMeta?.skipAds||pageMeta?.noindex){
+              html=html
+                .replace(/<meta[^>]*name="google-adsense-account"[^>]*\/?>/gi,'')
+                .replace(/<script[^>]*pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js[^>]*><\/script>/gi,'');
+            }else if(!html.includes('adsbygoogle.js')){
+              html=html.replace('</head>','<meta name="google-adsense-account" content="ca-pub-9075788664903083"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9075788664903083" crossorigin="anonymous"></script></head>');
+            }
+            const inject=(env.GSC_VERIFY?'<meta name="google-site-verification" content="'+String(env.GSC_VERIFY).replace(/[&<>"']/g,'')+'">':'')+analyticsBootstrap(env);
+            html=html.replace('</head>',inject+'</head>');
+          }
           return headers(new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}}));}
         if(known==='/')return headers(new Response(request.method==='HEAD'?null:homePage('en',env),{headers:{'Content-Type':'text/html; charset=utf-8'}}));
       }
