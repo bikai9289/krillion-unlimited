@@ -44,5 +44,17 @@ export function track(name, props = {}) {
 
 document.addEventListener('click', e => {
   const cta = e.target.closest?.('[data-cta]');
-  if (cta) track('cta_clicked', { placement: cta.dataset.cta || 'unknown', path: location.pathname });
+  if (cta) {
+    track('cta_clicked', { placement: cta.dataset.cta || 'unknown', path: location.pathname });
+    return;
+  }
+  const link = e.target.closest?.('a[href]');
+  if (link) {
+    try {
+      const target = new URL(link.getAttribute('href'), location.origin);
+      if (target.origin === location.origin && target.pathname === '/' && target.searchParams.get('play') === '1') {
+        track('cta_clicked', { placement: 'inline-play', path: location.pathname });
+      }
+    } catch {}
+  }
 });

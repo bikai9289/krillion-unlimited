@@ -18,7 +18,7 @@ export function archivePage(puzzle,dates,env={}){
  const meta={path,noindex:true,h1:`Krillion Answers — ${puzzle.date}`,title:`Krillion Answers ${puzzle.date} — Our Daily Archive`,description:`Saved questions, accepted answers and scores for our independent Daily dive on ${puzzle.date}.`};
  const index=dates.indexOf(puzzle.date),previous=dates[index+1],next=index>0?dates[index-1]:null;
  const nav=`<nav aria-label="Daily answer dates">${previous?`<a href="/answers/${previous}/">← ${previous}</a> · `:''}<a href="/answers/today/">Today</a>${next?` · <a href="/answers/${next}/">${next} →</a>`:''}</nav>`;
- const body=todayContent(puzzle).replace('href="/?mode=daily&play=1#game">Play today’s Daily dive','href="/?mode=daily&play=1#game">Play the current Daily dive');
+ const body=todayContent(puzzle).replace('data-cta="answers-daily" href="/?mode=daily&play=1#game">Play today’s Daily dive','data-cta="archive-daily" href="/?mode=daily&play=1#game">Play the current Daily dive');
  return page(meta,nav+editionOverview(puzzle)+body+nav,env);
 }
 export function todayFaqs(date){return [
@@ -31,7 +31,7 @@ export function todayFaqs(date){return [
 ];}
 function shortTodayHub(puzzle,env={}){
  const path='/answers/today/',date=puzzle.date;
- return page({path,h1:'Krillion Answers Today',title:`Krillion Answers Today — ${date} | Daily Help`,description:`Today’s own seven prompts and the dated answer archive for ${date}.`},`<p>Current Daily date: <time datetime="${date}">${date}</time>, using America/New_York. This hub follows today; every saved edition has its own permanent date URL.</p><p>Our independent prompts and accepted answers differ from other Krillion sites. Unlimited uses a random mix, so use your completed-dive review for those answers.</p><a class="primary content-play" href="/answers/${date}/">Open ${date} answers <span>↗</span></a><h2>Today’s seven prompts</h2><ol>${puzzle.prompts.map(p=>`<li>${esc(p.text)}</li>`).join('')}</ol><p><a href="/?mode=daily&play=1#game">Play Daily before revealing answers</a> · <a href="/answers/">Browse saved daily editions</a> · <a href="/how-to-play/">Scoring rules</a></p>`,env);
+ return page({path,h1:'Krillion Answers Today',title:`Krillion Answers Today — ${date} | Daily Help`,description:`Today’s own seven prompts and the dated answer archive for ${date}.`},`<p>Current Daily date: <time datetime="${date}">${date}</time>, using America/New_York. This hub follows today; every saved edition has its own permanent date URL.</p><p>Our independent prompts and accepted answers differ from other Krillion sites. Unlimited uses a random mix, so use your completed-dive review for those answers.</p><a class="primary content-play" data-cta="answers-today-open" href="/answers/${date}/">Open ${date} answers <span>↗</span></a><h2>Today’s seven prompts</h2><ol>${puzzle.prompts.map(p=>`<li>${esc(p.text)}</li>`).join('')}</ol><p><a data-cta="answers-today-daily" href="/?mode=daily&play=1#game">Play Daily before revealing answers</a> · <a href="/answers/">Browse saved daily editions</a> · <a href="/how-to-play/">Scoring rules</a></p>`,env);
 }
 export function todayHub(puzzle,env={}){
  const faqs=todayFaqs(puzzle.date);

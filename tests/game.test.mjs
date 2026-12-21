@@ -696,3 +696,47 @@ test('analytics config, cover mode picker, top prompt CTA and legal AdSense isol
   assert.ok(endlessHtml.includes('/analytics.mjs'),'content page must include analytics bootstrap');
  }finally{app.env.DB.close();}
 });
+
+test('CTA tags cover dynamic hubs, archive 404 returns HTML, HSTS applies only on HTTPS and Tier-1 guides meet depth target',async()=>{
+ const app=service();
+ try{
+  const {indexablePromptPages,renderPromptPage}=await import('../src/prompt-pages.mjs');
+  const {categoryContent}=await import('../src/site-content.mjs');
+  const homeHttps=await worker.fetch(new Request('https://krillion-unlimited.app/'),app.env,{});
+  assert.equal(homeHttps.headers.get('Strict-Transport-Security'),'max-age=31536000; includeSubDomains');
+  const homeHtml=await homeHttps.text();
+  assert.ok(homeHtml.includes('data-cta="home-daily"'));
+  const homeHttp=await worker.fetch(new Request('http://localhost:3051/'),app.env,{});
+  assert.equal(homeHttp.headers.get('Strict-Transport-Security'),null);
+  const wwwRes=await worker.fetch(new Request('https://www.krillion-unlimited.app/'),app.env,{});
+  assert.equal(wwwRes.status,301);
+  assert.equal(wwwRes.headers.get('Strict-Transport-Security'),'max-age=31536000; includeSubDomains');
+  const todayRes=await worker.fetch(new Request('https://krillion-unlimited.app/answers/today/'),app.env,{});
+  const todayHtml=await todayRes.text();
+  assert.ok(todayHtml.includes('data-cta="answers-today-open"'));
+  assert.ok(todayHtml.includes('data-cta="answers-today-daily"'));
+  const archiveRes=await worker.fetch(new Request('https://krillion-unlimited.app/answers/'+etDate()+'/'),app.env,{});
+  const archiveHtml=await archiveRes.text();
+  assert.ok(archiveHtml.includes('data-cta="archive-daily"'));
+  assert.ok(categoryContent('sports').includes('data-cta="category-bottom"'));
+  const pHtml=renderPromptPage(indexablePromptPages[0],null,app.env);
+  assert.ok(pHtml.includes('data-cta="prompt-top"')&&pHtml.includes('data-cta="prompt-bottom"'));
+  for(const bad of ['/answers/2099-01-01/','/answers/2020-01-01/','/answers/not-a-date/']){
+   const r=await worker.fetch(new Request('https://krillion-unlimited.app'+bad),app.env,{});
+   assert.equal(r.status,404,bad);
+   assert.ok((r.headers.get('Content-Type')||'').includes('text/html'),bad+' should return HTML 404');
+   const body=await r.text();
+   assert.ok(body.includes('Page not found')&&body.includes('noindex, nofollow')&&!body.includes('adsbygoogle.js'),bad);
+   const h=await worker.fetch(new Request('https://krillion-unlimited.app'+bad,{method:'HEAD'}),app.env,{});
+   assert.equal(h.status,404,bad+' HEAD');
+   assert.equal(await h.text(),'',bad+' HEAD body');
+  }
+  const counts=indexablePromptPages.map(p=>{
+   const html=renderPromptPage(p,null,{});
+   const main=(html.match(/<main[\s\S]*?<\/main>/)?.[0]||'').replace(/<[^>]+>/g,' ').trim();
+   return main.split(/\s+/).filter(Boolean).length;
+  }).sort((a,b)=>a-b);
+  assert.ok(counts[0]>=480,`shortest Tier-1 prompt page only has ${counts[0]} words`);
+  assert.ok(counts[Math.floor(counts.length/2)]>=530,`median Tier-1 prompt page only has ${counts[Math.floor(counts.length/2)]} words`);
+ }finally{app.env.DB.close();}
+});

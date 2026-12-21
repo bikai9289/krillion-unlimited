@@ -16,10 +16,14 @@ import { TIERS, normalize, matchAnswer, etDate, resetAt, ROUND_MS, PREVIEW_MS } 
 const json = (data, status = 200, extra = {}) => Response.json(data, { status, headers: { 'Cache-Control': 'no-store', ...extra } });
 const fail = (message, status = 400) => json({ error: message }, status);
 const playerId = request => request.headers.get('Cookie')?.match(/(?:^|;\s*)ok_player=([a-f0-9-]{36})/)?.[1];
-function headers(response, additional = {}) {
+function headers(response, additional = {}, isHttps = false) {
   const h = new Headers(response.headers);
-  for (const [k, v] of Object.entries({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'X-Frame-Options': 'SAMEORIGIN', ...additional })) h.set(k, v);
+  for (const [k, v] of Object.entries({ 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(), microphone=(), geolocation=()', 'X-Frame-Options': 'SAMEORIGIN', ...(isHttps ? { 'Strict-Transport-Security': 'max-age=31536000; includeSubDomains' } : {}), ...additional })) h.set(k, v);
   return new Response(response.body, { status: response.status, headers: h });
+}
+function notFoundPage(request, message = 'That dive coordinate does not exist on Krillion Unlimited. Use one of the links below to get back to the game or browse our guides.') {
+  const html404 = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found — Krillion Unlimited</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/game.css"><link rel="stylesheet" href="/content.css"></head><body>${siteNavigation}<main class="content-page"><h1>Page not found</h1><div class="article-body"><p>${message}</p><ul><li><a href="/">Play Krillion Unlimited (Home)</a></li><li><a href="/krillion-endless/">Krillion Endless Mode</a></li><li><a href="/categories/">Browse Categories</a></li><li><a href="/blog/">Read the Strategy Blog</a></li><li><a href="/answers/today/">Today’s Daily Answers</a></li><li><a href="/answers/">Saved Daily Editions</a></li></ul></div></main>${siteFooter}</body></html>`;
+  return new Response(request.method === 'HEAD' ? null : html404, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } });
 }
 
 async function computeSitemapPromptMtimes(env,options){
@@ -243,22 +247,23 @@ async function api(request, env, url) {
 export default {
   async fetch(request,env,ctx) {
     const url = new URL(request.url);
+    const send = (response, additional = {}) => headers(response, additional, url.protocol === 'https:');
     try {
-      if (url.hostname === 'www.krillion-unlimited.app') { url.hostname='krillion-unlimited.app'; return Response.redirect(url.href,301); }
-      if (url.pathname.startsWith('/api/')) return headers(await api(request,env,url));
-      if (!['GET','HEAD'].includes(request.method)) return headers(fail('Method not allowed.',405));
+      if (url.hostname === 'www.krillion-unlimited.app') { url.hostname='krillion-unlimited.app'; return send(Response.redirect(url.href,301)); }
+      if (url.pathname.startsWith('/api/')) return send(await api(request,env,url));
+      if (!['GET','HEAD'].includes(request.method)) return send(fail('Method not allowed.',405));
       const docs = documents();
-      if (docs[url.pathname]) return headers(new Response(request.method==='HEAD'?null:docs[url.pathname],{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-cache'}}));
+      if (docs[url.pathname]) return send(new Response(request.method==='HEAD'?null:docs[url.pathname],{headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-cache'}}));
       const requested=url.pathname;
       if(requested==='/sitemap.xml'||requested.startsWith('/answers/'))await puzzleFor(env,etDate());
       const dates=requested==='/sitemap.xml'||requested.startsWith('/answers/')?await archivedDates(env):[];
       const allPaths=[...sitemapPaths,...promptPages.map(p=>p.path),...dates.map(d=>`/answers/${d}/`)];
       const known=allPaths.find(p=>p.replace(/\/$/,'')===requested.replace(/\/$/,''));
-      if(known && requested!==known){url.pathname=known;return headers(Response.redirect(url.href,301));}
+      if(known && requested!==known){url.pathname=known;return send(Response.redirect(url.href,301));}
       if(requested==='/'){
         const puzzle=await puzzleFor(env,etDate());
         const html=hydrateHomepage(homePage('en',env),puzzle);
-        return headers(new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}));
+        return send(new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}));
       }
       const promptPage=promptPages.find(p=>p.path===requested);
       if(promptPage){
@@ -271,18 +276,19 @@ export default {
           if(answer)totals.set(answer.tier,(totals.get(answer.tier)||0)+Number(row.count));
         }
         const stats=[...totals].map(([tier,attempts])=>({tier,attempts}));
-        return headers(new Response(request.method==='HEAD'?null:renderPromptPage({...promptPage,prompt:scored},stats,env),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}));
+        return send(new Response(request.method==='HEAD'?null:renderPromptPage({...promptPage,prompt:scored},stats,env),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}));
       }
       if(requested==='/answers/'||requested==='/answers/today/'){
         const html=requested==='/answers/'?archiveIndex(dates,env):todayHub(await puzzleFor(env,etDate()),env);
-        return headers(new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}));
+        return send(new Response(request.method==='HEAD'?null:html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}));
       }
       const dated=requested.match(/^\/answers\/([^/]+)\/?$/);
       if(dated&&dated[1]!=='today'){
-        if(!validDate(dated[1])||dated[1]>etDate())return headers(fail('Saved answer edition not found.',404));
+        const archiveMissing='Saved answer edition not found. Only recorded Daily editions up to today’s New York date are published here.';
+        if(!validDate(dated[1])||dated[1]>etDate())return send(notFoundPage(request,archiveMissing));
         const puzzle=await savedArchive(env,dated[1]);
-        if(!puzzle)return headers(fail('Saved answer edition not found.',404));
-        return headers(new Response(request.method==='HEAD'?null:archivePage(puzzle,dates,env),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}));
+        if(!puzzle)return send(notFoundPage(request,archiveMissing));
+        return send(new Response(request.method==='HEAD'?null:archivePage(puzzle,dates,env),{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}}));
       }
       if(known){
         const assetPath='/site'+(known==='/'?'/':known.replace(/\/$/,'')+'/')+'index.html';
@@ -300,32 +306,31 @@ export default {
             const inject=(env.GSC_VERIFY?'<meta name="google-site-verification" content="'+String(env.GSC_VERIFY).replace(/[&<>"']/g,'')+'">':'')+analyticsBootstrap(env);
             html=html.replace('</head>',inject+'</head>');
           }
-          return headers(new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}}));}
-        if(known==='/')return headers(new Response(request.method==='HEAD'?null:homePage('en',env),{headers:{'Content-Type':'text/html; charset=utf-8'}}));
+          return send(new Response(html,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-cache'}}));}
+        if(known==='/')return send(new Response(request.method==='HEAD'?null:homePage('en',env),{headers:{'Content-Type':'text/html; charset=utf-8'}}));
       }
-      if (url.pathname === '/robots.txt') return headers(new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://krillion-unlimited.app/sitemap.xml\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}}));
+      if (url.pathname === '/robots.txt') return send(new Response('User-agent: *\nAllow: /\nDisallow: /api/\nSitemap: https://krillion-unlimited.app/sitemap.xml\n',{headers:{'Content-Type':'text/plain; charset=utf-8'}}));
       if(url.pathname==='/sitemap.xml'){
         const sitemapUrlPaths=[...sitemapPaths,...indexablePromptPages.map(p=>p.path)];
         const xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+sitemapUrlPaths.map(p=>`<url><loc>${SITE.origin}${p}</loc><lastmod>${lastModified(p,etDate(),promptPages)}</lastmod></url>`).join('')+'</urlset>';
-        return headers(new Response(request.method==='HEAD'?null:xml,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'no-store'}}));
+        return send(new Response(request.method==='HEAD'?null:xml,{headers:{'Content-Type':'application/xml; charset=utf-8','Cache-Control':'no-store'}}));
       }
-      if (url.pathname === '/BingSiteAuth.xml' && env.BING_VERIFY) return headers(new Response(`<?xml version="1.0"?><users><user>${env.BING_VERIFY.replace(/[^a-zA-Z0-9]/g,'')}</user></users>`,{headers:{'Content-Type':'application/xml'}}));
+      if (url.pathname === '/BingSiteAuth.xml' && env.BING_VERIFY) return send(new Response(`<?xml version="1.0"?><users><user>${env.BING_VERIFY.replace(/[^a-zA-Z0-9]/g,'')}</user></users>`,{headers:{'Content-Type':'application/xml'}}));
       // R2 is private: expose only deliberately public, versioned assets.
       if (url.pathname.startsWith('/media/')) {
         const key=url.pathname.slice(7);
-        if (!/^assets\/[a-zA-Z0-9/_.-]+$/.test(key)||key.includes('..')) return fail('Not found.',404);
+        if (!/^assets\/[a-zA-Z0-9/_.-]+$/.test(key)||key.includes('..')) return send(fail('Not found.',404));
         const object=await env.BUCKET?.get(key);
-        if(!object)return fail('Not found.',404);
+        if(!object)return send(fail('Not found.',404));
         const h=new Headers({'Cache-Control':'public, max-age=86400'});object.writeHttpMetadata(h);h.set('ETag',object.httpEtag);
-        return headers(new Response(request.method==='HEAD'?null:object.body,{headers:h}));
+        return send(new Response(request.method==='HEAD'?null:object.body,{headers:h}));
       }
       const asset = await env.ASSETS.fetch(request);
       if (asset.status === 404 && !/\.[a-z0-9]{1,6}$/i.test(url.pathname)) {
-        const html404 = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page Not Found — Krillion Unlimited</title><meta name="robots" content="noindex, nofollow"><link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/game.css"><link rel="stylesheet" href="/content.css"></head><body>${siteNavigation}<main class="content-page"><h1>Page not found</h1><div class="article-body"><p>That dive coordinate does not exist on Krillion Unlimited. Use one of the links below to get back to the game or browse our guides.</p><ul><li><a href="/">Play Krillion Unlimited (Home)</a></li><li><a href="/krillion-endless/">Krillion Endless Mode</a></li><li><a href="/categories/">Browse Categories</a></li><li><a href="/blog/">Read the Strategy Blog</a></li><li><a href="/answers/today/">Today’s Daily Answers</a></li></ul></div></main>${siteFooter}</body></html>`;
-        return headers(new Response(request.method === 'HEAD' ? null : html404, { status: 404, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' } }));
+        return send(notFoundPage(request));
       }
-      return headers(asset, asset.ok ? { 'Cache-Control': url.pathname.endsWith('.woff2') ? 'public, max-age=31536000, immutable' : 'public, max-age=300' } : {});
-    } catch (e) { console.error('Request failed:',e.message); return headers(fail('The signal is temporarily lost. Please retry.',503)); }
+      return send(asset, asset.ok ? { 'Cache-Control': url.pathname.endsWith('.woff2') ? 'public, max-age=31536000, immutable' : 'public, max-age=300' } : {});
+    } catch (e) { console.error('Request failed:',e.message); return send(fail('The signal is temporarily lost. Please retry.',503)); }
   },
   async scheduled(event,env,ctx) {ctx.waitUntil((async()=>{
     await puzzleFor(env,etDate());
