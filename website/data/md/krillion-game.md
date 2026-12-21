@@ -13,6 +13,8 @@ Daily saves one result per browser per New York day and gives everyone the same 
 
 ## What happens in a dive
 
+![Six ocean rarity tiers from Plankton at 100m down to One in a Krillion at 1,000m](/assets/visuals/ocean-depth-zones.webp)
+
 Click Play Now, read the preview, and type one valid answer. An unknown entry can be retried while time remains. A proposed spelling correction needs a second submission to confirm. Passing or timing out gives zero points for that round. After seven rounds, the report opens your accepted-answer review.
 
 ## What this version does differently

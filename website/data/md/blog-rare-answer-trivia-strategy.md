@@ -26,6 +26,8 @@ By the moment the 25-second timer starts ticking, you should know the exact fenc
 
 ## The Safe-First, Pivot-Second rule (Seconds 1 to 15)
 
+![Six ocean rarity tiers cross-section from Plankton surface picks to One in a Krillion deep cuts](/assets/visuals/ocean-depth-zones.webp)
+
 Once the input unlocks, split your 25 seconds into three deliberate windows:
 
 ### Window 1: Seconds 25 down to 18 (Lock a mental floor)

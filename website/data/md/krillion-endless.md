@@ -21,6 +21,8 @@ Both modes run on the same scoring engine and ocean depth scale (every point equ
 
 ## How six-tier rarity scoring works in Endless runs
 
+![Krillion Unlimited ocean depth cross-section showing all six rarity tiers from 100m to 1,000m](/assets/visuals/ocean-depth-zones.webp)
+
 In a standard trivia quiz, any right answer awards the same points. In Krillion Endless, knowing a valid answer is step one—choosing a less obvious valid answer is what pushes your diver deeper into the trench:
 
 1. **Plankton (10 pts · 100m)**: The most automatic or surface-level prepared entry.

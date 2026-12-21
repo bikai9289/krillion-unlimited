@@ -1,8 +1,8 @@
-import {documentHead,siteNavigation,siteFooter,todayContent,escapeHTML as esc} from './site-content.mjs';
+import {documentHead,siteNavigation,siteFooter,todayContent,escapeHTML as esc,pageVisual,visualFigure} from './site-content.mjs';
 import {breadcrumbs,categoryFor,promptSlug} from './prompt-pages.mjs';
 
 export function validDate(date){return /^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(Date.parse(date+'T00:00:00Z'))&&new Date(date+'T00:00:00Z').toISOString().slice(0,10)===date;}
-function page(meta,body,env){return `<!doctype html><html lang="en"><head>${documentHead(meta,env)}${breadcrumbs(meta.path==='/answers/'?[['Home','/'],['Answers','/answers/']]:[['Home','/'],['Answers','/answers/'],[meta.h1,meta.path]])}</head><body>${siteNavigation}<main class="content-page"><nav class="breadcrumbs"><a href="/">Home</a> / <a href="/answers/">Answers</a></nav><h1>${esc(meta.h1)}</h1><div class="article-body">${body}</div></main>${siteFooter}</body></html>`;}
+function page(meta,body,env){const banner=visualFigure(pageVisual(meta.path));return `<!doctype html><html lang="en"><head>${documentHead(meta,env)}${breadcrumbs(meta.path==='/answers/'?[['Home','/'],['Answers','/answers/']]:[['Home','/'],['Answers','/answers/'],[meta.h1,meta.path]])}</head><body>${siteNavigation}<main class="content-page"><nav class="breadcrumbs"><a href="/">Home</a> / <a href="/answers/">Answers</a></nav><h1>${esc(meta.h1)}</h1>${banner}<div class="article-body">${body}</div></main>${siteFooter}</body></html>`;}
 function editionOverview(puzzle){
  const counts=new Map();
  for(const p of puzzle.prompts){const cat=categoryFor(p);counts.set(cat,(counts.get(cat)||0)+1);}
@@ -35,7 +35,7 @@ function shortTodayHub(puzzle,env={}){
 }
 export function todayHub(puzzle,env={}){
  const faqs=todayFaqs(puzzle.date);
- const body=`<h2>How to use today’s answer guide</h2><p>Read the exact category condition first: a particular letter, award, location or group changes which entries fit. Find one answer you know, then consider a less obvious alternative. The dated page lists prepared entries and known aliases with point values; it does not claim to cover every possible valid response.</p><p>If your answer is rejected, try another while time remains. If a spelling correction is proposed, submit the suggested spelling again to confirm it. A pass or blank timeout scores zero for that round. Reading this page never changes a server-held score.</p><h2>Daily answer questions</h2>${faqs.map(([q,a])=>`<details open class="home-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`;
+ const body=`<h2>How to use today’s answer guide</h2><p>Read the exact category condition first: a particular letter, award, location or group changes which entries fit. Find one answer you know, then consider a less obvious alternative. The dated page lists prepared entries and known aliases with point values; it does not claim to cover every possible valid response.</p><p>If your answer is rejected, try another while time remains. If a spelling correction is proposed, submit the suggested spelling again to confirm it. A pass or blank timeout scores zero for that round. Reading this page never changes a server-held score.</p><h2>Daily answer questions</h2><div class="faq-grid">${faqs.map(([q,a])=>`<details open class="home-faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
  const schema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))};
  return shortTodayHub(puzzle,env).replace('</div></main>',body+'</div></main>').replace('</head>','<script type="application/ld+json">'+JSON.stringify(schema).replace(/</g,'\\u003c')+'</script></head>');
 }

@@ -30,6 +30,8 @@ Begin a Krillion game with the descent button on the title screen. You do not ne
 
 ## The Krillion timer and the three-second preview
 
+![How every 25-second Krillion round unfolds from 3-second preview to ocean depth descent](/assets/visuals/round-loop.webp)
+
 Each Krillion round begins with a three-second preview so you can read before typing. Then the Krillion timer gives you twenty-five seconds to submit one answer. The countdown and shrinking time bar show how much thinking time remains. The final seconds become more urgent through color and sound. Krillion Unlimited keeps the input near the bottom of the screen, leaving the category readable above it. A Krillion landing screen has no answering timer: after your score appears, you can read the feedback at your own pace before choosing to continue.
 
 ## What makes a Krillion answer valid?
@@ -53,6 +55,8 @@ One in a Krillion awards 100 points. In editorial mode, entries receive this tie
 Every Krillion point adds ten metres to the dive. A sixty-point Rare answer therefore adds six hundred metres; a hundred-point Krillion gem adds a thousand. Seven perfect answers produce seven hundred points and a final depth of seven thousand metres. Krillion Unlimited accumulates depth across the entire Krillion game, so later prompts begin below the water you have already crossed. The right-hand depth ruler, the changing sea color, and the creatures drifting past all help make this arithmetic visible. You are building one continuous descent through seven decisions, rather than seven disconnected scores.
 
 ## Corrections, spelling, and Krillion aliases
+
+![Four-stage server answer matching pipeline from normalization and aliases to typo confirmation](/assets/visuals/matching-pipeline.webp)
 
 Krillion categories often contain unfamiliar names, accents, and alternate spellings. Krillion Unlimited normalizes capitalization, punctuation, and accented characters, then uses available aliases and conservative typo matching. A proposed Krillion correction appears before it is scored when correction previews are enabled. Read the replacement carefully: a nearby spelling may identify something other than your intended answer. Submit again to confirm, or edit while time remains. This independent Krillion implementation does not claim identical coverage of every alias or matching edge case in the original game. Accepted-answer review helps explain what the current snapshot recognizes.
 
@@ -100,6 +104,8 @@ Daily and Unlimited play are free, without credits or checkout. Browse the answe
 
 
 ## When rarity comes from observed choices
+
+![Observed rarity threshold chart showing the 100-browser eligibility gate and add-one smoothing tiers](/assets/visuals/rarity-math.webp)
 
 A prompt needs 100 accepted choices from distinct browser identifiers in completed dives over the preceding 30 days before observed scoring is used. Only the first accepted choice per browser and prompt counts. Rejected attempts, blanks, passes and abandoned dives do not enter that denominator. A browser identifier is not a verified person.
 

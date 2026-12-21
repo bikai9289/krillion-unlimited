@@ -30,6 +30,16 @@
   - `npm run indexnow`: HTTP 200, 65 URLs submitted.
   - AdSense pre-audit re-check: moved from `decision: "fixes"` (1 fail: `ADS-CONTENT-03`, sampled median 412 words) to `decision: "ready"` (18 pass, 0 fail, sampled median 606 words).
 
+## Visual & layout redesign — 2026-12-21 follow-up
+
+- Deployed Worker Version ID: `d4f00f87-6be9-495b-be6b-75d1b0fc9941`
+- Added reproducible build-time illustration pipeline `scripts/visuals.mjs` (wired into `scripts/build.mjs`), generating 17 lightweight deep-ocean WebP visuals (20–41 KB each) compositing our original pixel-art ocean creature sprites (`plankton`, `tooclever`, `schooler`, `rare`, `deepcut`, `krill-gold`, `krill`): depth-zone cross-section, 25s round loop, Endless vs. Daily comparison, matching pipeline, observed rarity smoothing chart, Daily archive logbook, blog journal, architecture banner, category atlas, and 8 subject-specific category banners.
+- Replaced single-column text stacking across homepage and inner pages:
+  - Homepage: 6-creature depth badge on `#game-cover`, 2-column numbered Daily prompt cards, full-width `ocean-depth-zones.webp` + creature-badged 6-tier cards, 2-column FAQ card grid, and 3×2 illustrated explore portal cards (19 visuals on `/`; `#play-now` remains above 844px fold on desktop and mobile).
+  - Prompt pages (106 pages): category hero banner, pixel-creature visual rarity depth bar chart (`.prompt-tier-viz`), 2-column accepted-entry tiles, and styled exclusion cards.
+  - Guides, `/blog/`, `/categories/`, `/answers/today/`, `/prompts/`: hero illustrations, mid-article chapter diagrams (breaking up `/how-to-play/`, `/krillion-endless/`, `/krillion-game/`, and strategy essays), 2-column illustrated card grids on `/blog/` and `/categories/`, and 2-column FAQ cards on `/answers/today/`.
+- Verified locally (`npm test` 40/40, `npm run build`, `npm run check`, 7-part browser/visual/content/SEO/archive/compliance suite) and live on `https://krillion-unlimited.app` (9-page visual audit with 0 broken images and 0 desktop/mobile overflow, 65/65 SEO audit, archive & compliance audits, desktop/mobile live game flow, and IndexNow HTTP 200 for 65 URLs).
+
 ## Open items & operator actions
 
 - Production Worker currently holds `ADMIN_TOKEN` only; `GA4_ID` and `CLARITY_ID` are not stored locally and remain unbound (`runtime-config` has empty `ga4`/`clarity`). Binding them via `wrangler secret put GA4_ID --config wrangler.production.jsonc` and `wrangler secret put CLARITY_ID --config wrangler.production.jsonc` activates live collection without redeploying.

@@ -738,5 +738,8 @@ test('CTA tags cover dynamic hubs, archive 404 returns HTML, HSTS applies only o
   }).sort((a,b)=>a-b);
   assert.ok(counts[0]>=480,`shortest Tier-1 prompt page only has ${counts[0]} words`);
   assert.ok(counts[Math.floor(counts.length/2)]>=530,`median Tier-1 prompt page only has ${counts[Math.floor(counts.length/2)]} words`);
+  assert.ok(homeHtml.includes('/assets/visuals/ocean-depth-zones.webp')&&homeHtml.includes('/assets/krill-gold.svg'),'homepage must include depth chart and creature sprites');
+  assert.ok(pHtml.includes('/assets/visuals/cat-')&&pHtml.includes('class="prompt-tier-viz"'),'prompt pages must include category illustration and tier chart');
+  assert.ok(todayHtml.includes('/assets/visuals/answers-archive.webp'),'answers hub must include visual banner');
  }finally{app.env.DB.close();}
 });
